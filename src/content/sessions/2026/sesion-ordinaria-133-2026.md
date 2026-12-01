@@ -4,5 +4,5 @@ date: 2026-11-24
 type: ordinary
 agenda: "/files/2026/Sesion Ordinaria 133-2026 - Orden del Día.pdf"
 minutes: pending
-video: pending
+video: "V0qX38MGy1o"
 ---
