@@ -1,5 +1,6 @@
 ---
 import DataTable from './DataTable.astro';
+import type { ResourceStatus } from './StatusIcon.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 type ArchiveType = CollectionEntry<'archive'>['data']['type'];
@@ -11,6 +12,7 @@ type Props = {
 	limit?: number;
 	enableYearFilter?: boolean;
 	heading?: string;
+	showStatus?: boolean;
 };
 
 const {
@@ -20,7 +22,12 @@ const {
 	limit,
 	enableYearFilter = true,
 	heading,
+	showStatus = false,
 }: Props = Astro.props;
+
+// Una sesión con el badge "missing" aún está en proceso: lo que falte queda "pendiente".
+const resolveStatus = (hasResource: boolean, inProgress: boolean): ResourceStatus =>
+	hasResource ? 'available' : inProgress ? 'pending' : 'unavailable';
 
 const normalizeBaseUri = (value: string): string => {
 	const trimmed = value.trim();
@@ -35,8 +42,15 @@ const entries = await getCollection('archive', ({ data }) => !types || types.inc
 const data = entries
 	.map((entry) => {
 		const routeSlug = entry.id.replace(/\.(md|mdx)$/, '');
+		const badges = entry.data.badges ?? [];
+		const inProgress = badges.includes('missing');
 
 		return {
+			status: {
+				orden: resolveStatus(badges.includes('orden'), inProgress),
+				acta: resolveStatus((entry.data.files?.length ?? 0) > 0, inProgress),
+				video: resolveStatus(badges.includes('video'), inProgress),
+			},
 			title: entry.data.title,
 			date: new Date(entry.data.date),
 			type: entry.data.type,
@@ -50,4 +64,4 @@ const safeLimit = Number.isInteger(limit) && (limit as number) > 0 ? (limit as n
 const visibleData = safeLimit ? data.slice(0, safeLimit) : data;
 ---
 
-<DataTable data={visibleData} emptyMessage={emptyMessage} showYearFilter={enableYearFilter} heading={heading} />
+<DataTable data={visibleData} emptyMessage={emptyMessage} showYearFilter={enableYearFilter} heading={heading} showStatus={showStatus} />

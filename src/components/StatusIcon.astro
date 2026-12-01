@@ -1,0 +1,36 @@
+---
+import { ListChecksIcon, ClockFadingIcon, MinusSignIcon, Pdf02Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
+import HugeIcon from './HugeIcon.astro';
+
+export type ResourceStatus = 'available' | 'unavailable' | 'pending';
+export type ResourceKind = 'orden' | 'acta' | 'video';
+
+interface Props {
+	kind: ResourceKind;
+	status: ResourceStatus;
+}
+
+const { kind, status } = Astro.props;
+
+const resources = {
+	orden: { icon: ListChecksIcon, name: 'Orden del día' },
+	acta: { icon: Pdf02Icon, name: 'Acta' },
+	video: { icon: YoutubeIcon, name: 'Video' },
+};
+
+const statusLabels: Record<ResourceStatus, string> = {
+	available: 'disponible',
+	unavailable: 'no disponible',
+	pending: 'pendiente',
+};
+
+const resource = resources[kind];
+const icon = status === 'available' ? resource.icon : status === 'pending' ? ClockFadingIcon : MinusSignIcon;
+const label = `${resource.name}: ${statusLabels[status]}`;
+const colorClass =
+	status === 'available' ? 'text-slate-700' : status === 'pending' ? 'text-slate-400' : 'text-slate-300';
+---
+
+<span role="img" aria-label={label} class={`inline-flex ${colorClass}`}>
+	<HugeIcon icon={icon} aria-hidden="true" class="h-5 w-5" />
+</span>

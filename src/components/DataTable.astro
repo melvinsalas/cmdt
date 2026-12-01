@@ -2,6 +2,7 @@
 import { formatDateEs, formatDateEsShort } from '../utils/date';
 import IconBadge from './IconBadge.astro';
 import TypeBadge from './TypeBadge.astro';
+import StatusIcon, { type ResourceStatus } from './StatusIcon.astro';
 
 type DataRow = {
 	title: string;
@@ -9,6 +10,7 @@ type DataRow = {
 	type?: string;
 	badges?: string[];
 	href?: string;
+	status?: { orden: ResourceStatus; acta: ResourceStatus; video: ResourceStatus };
 };
 
 interface Props {
@@ -16,9 +18,16 @@ interface Props {
 	emptyMessage?: string;
 	showYearFilter?: boolean;
 	heading?: string;
+	showStatus?: boolean;
 }
 
-const { data, emptyMessage = 'No hay registros', showYearFilter = true, heading } = Astro.props;
+const { data, emptyMessage = 'No hay registros', showYearFilter = true, heading, showStatus = false } = Astro.props;
+
+const statusColumns = [
+	{ kind: 'orden', label: 'Orden' },
+	{ kind: 'acta', label: 'Acta' },
+	{ kind: 'video', label: 'Video' },
+] as const;
 
 const sortedData = [...data].sort((a, b) => b.date.getTime() - a.date.getTime());
 const years = Array.from(new Set(sortedData.map((row) => row.date.getFullYear()))).sort((a, b) => b - a);
@@ -56,6 +65,9 @@ const latestYear = years[0];
 						<th class="hidden w-px whitespace-nowrap px-4 py-3 text-left font-semibold text-slate-700 sm:table-cell">Tipo</th>
 						<th class="hidden px-4 py-3 text-left font-semibold text-slate-700 sm:table-cell">Título</th>
 						<th class="hidden px-4 py-3 text-left font-semibold text-slate-700 sm:table-cell">Fecha</th>
+						{showStatus && statusColumns.map(({ label }) => (
+							<th class="hidden w-px whitespace-nowrap px-3 py-3 text-center font-semibold text-slate-700 sm:table-cell">{label}</th>
+						))}
 						<th class="px-4 py-3 text-left font-semibold text-slate-700 sm:hidden">Registro</th>
 					</tr>
 				</thead>
@@ -97,8 +109,13 @@ const latestYear = years[0];
 									</div>
 									<div class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-slate-900">
 										<span>{row.title}</span>
-										<IconBadge badges={row.badges} />
+										{!showStatus && <IconBadge badges={row.badges} />}
 									</div>
+									{showStatus && row.status && (
+										<div class="mt-2 flex items-center gap-3">
+											{statusColumns.map(({ kind }) => <StatusIcon kind={kind} status={row.status![kind]} />)}
+										</div>
+									)}
 								</td>
 								<td class="relative hidden px-4 py-3 font-medium text-slate-900 sm:table-cell">
 									{rowHref && (
@@ -112,7 +129,7 @@ const latestYear = years[0];
 									)}
 									<span class="inline-flex items-center gap-2">
 										<span>{row.title}</span>
-										<IconBadge badges={row.badges} />
+										{!showStatus && <IconBadge badges={row.badges} />}
 									</span>
 								</td>
 								<td class="relative hidden px-4 py-3 text-slate-600 sm:table-cell">
@@ -127,6 +144,19 @@ const latestYear = years[0];
 									<span class="sm:hidden">{formatDateEsShort(row.date)}</span>
 									<span class="hidden sm:inline">{formatDateEs(row.date)}</span>
 								</td>
+								{showStatus && statusColumns.map(({ kind }) => (
+									<td class="relative hidden px-3 py-3 text-center sm:table-cell">
+										{rowHref && (
+											<a
+												href={rowHref}
+												tabindex="-1"
+												aria-hidden="true"
+												class="absolute inset-0 z-10 hidden rounded-sm sm:block"
+											/>
+										)}
+										{row.status && <StatusIcon kind={kind} status={row.status[kind]} />}
+									</td>
+								))}
 							</tr>
 						);
 					})}
