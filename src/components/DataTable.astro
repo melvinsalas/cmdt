@@ -1,16 +1,15 @@
 ---
 import { formatDateEs, formatDateEsShort } from '../utils/date';
-import IconBadge from './IconBadge.astro';
 import TypeBadge from './TypeBadge.astro';
-import StatusIcon, { type ResourceStatus } from './StatusIcon.astro';
+import StatusIcon from './StatusIcon.astro';
+import type { ResourceStatus, SessionResource } from '../utils/collection-detail';
 
 type DataRow = {
 	title: string;
 	date: Date;
 	type?: string;
-	badges?: string[];
 	href?: string;
-	status?: { orden: ResourceStatus; acta: ResourceStatus; video: ResourceStatus };
+	status?: Record<SessionResource, ResourceStatus>;
 };
 
 interface Props {
@@ -24,8 +23,8 @@ interface Props {
 const { data, emptyMessage = 'No hay registros', showYearFilter = true, heading, showStatus = false } = Astro.props;
 
 const statusColumns = [
-	{ kind: 'orden', label: 'Orden' },
-	{ kind: 'acta', label: 'Acta' },
+	{ kind: 'agenda', label: 'Orden' },
+	{ kind: 'minutes', label: 'Acta' },
 	{ kind: 'video', label: 'Video' },
 ] as const;
 
@@ -107,10 +106,7 @@ const latestYear = years[0];
 											{formatDateEsShort(row.date)}
 										</span>
 									</div>
-									<div class="mt-2 inline-flex items-center gap-2 text-sm font-medium text-slate-900">
-										<span>{row.title}</span>
-										{!showStatus && <IconBadge badges={row.badges} />}
-									</div>
+									<div class="mt-2 text-sm font-medium text-slate-900">{row.title}</div>
 									{showStatus && row.status && (
 										<div class="mt-2 flex items-center gap-3">
 											{statusColumns.map(({ kind }) => <StatusIcon kind={kind} status={row.status![kind]} />)}
@@ -127,10 +123,7 @@ const latestYear = years[0];
 											style="left: 0; right: 0;"
 										/>
 									)}
-									<span class="inline-flex items-center gap-2">
-										<span>{row.title}</span>
-										{!showStatus && <IconBadge badges={row.badges} />}
-									</span>
+									{row.title}
 								</td>
 								<td class="relative hidden px-4 py-3 text-slate-600 sm:table-cell">
 									{rowHref && (

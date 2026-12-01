@@ -41,7 +41,8 @@ npm run stop
 ## Project structure
 
 - `src/pages`: site pages and routes
-- `src/content/archive`: archive content grouped by year
+- `src/content/archive`: archive content (tenders, job openings, plans) grouped by year
+- `src/content/sessions`: council sessions grouped by year
 - `src/components`: reusable Astro components
 - `src/layouts`: shared page layouts
 - `src/data`: navigation and site settings
@@ -50,8 +51,25 @@ npm run stop
 
 ## Content
 
-Archive entries use the `archive` content collection. Their full folder path is kept in the URL
+Archive entries use the `archive` content collection and council sessions use the `sessions`
+collection. Both are published under `/archivo/`, and their full folder path is kept in the URL
 so entries from different years do not conflict.
+
+Each session lists its resources in the frontmatter:
+
+```yaml
+---
+title: Sesión Ordinaria 134-2026
+date: 2026-12-01
+type: ordinary # ordinary | extraordinary
+agenda: "/files/2026/Sesion Ordinaria 134-2026 - Orden del Día.pdf"
+minutes: pending
+video: pending # YouTube video id once published
+---
+```
+
+A field with a value is shown as available, `pending` is shown as pending, and an omitted field
+means the session has no such resource.
 
 Public documents are referenced from pages with links under `/files/`. Keep each document
 linked from at least one page if it should appear in search results.

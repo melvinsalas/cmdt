@@ -1,0 +1,6 @@
+---
+title: Sesión Ordinaria 043-2025
+date: 2025-03-04
+type: ordinary
+minutes: "/files/2025/Sesion Ordinaria 043-2025.pdf"
+---

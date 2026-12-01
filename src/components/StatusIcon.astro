@@ -1,20 +1,19 @@
 ---
-import { ListChecksIcon, ClockFadingIcon, MinusSignIcon, Pdf02Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
+import { ListChecksIcon, ClockFadingIcon, MinusSignIcon, FileIcon, YoutubeIcon } from '@hugeicons/core-free-icons';
 import HugeIcon from './HugeIcon.astro';
 
-export type ResourceStatus = 'available' | 'unavailable' | 'pending';
-export type ResourceKind = 'orden' | 'acta' | 'video';
+import type { ResourceStatus, SessionResource } from '../utils/collection-detail';
 
 interface Props {
-	kind: ResourceKind;
+	kind: SessionResource;
 	status: ResourceStatus;
 }
 
 const { kind, status } = Astro.props;
 
 const resources = {
-	orden: { icon: ListChecksIcon, name: 'Orden del día' },
-	acta: { icon: Pdf02Icon, name: 'Acta' },
+	agenda: { icon: ListChecksIcon, name: 'Orden del día' },
+	minutes: { icon: FileIcon, name: 'Acta' },
 	video: { icon: YoutubeIcon, name: 'Video' },
 };
 

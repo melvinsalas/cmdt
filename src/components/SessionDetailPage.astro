@@ -1,0 +1,111 @@
+---
+import { ArrowUpRight01Icon, ListChecksIcon, FileIcon, Doc02Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
+import Layout from '../layouts/Layout.astro';
+import HugeIcon from './HugeIcon.astro';
+import PageHeader from './PageHeader.astro';
+import SessionResourceRow from './SessionResourceRow.astro';
+import TypeBadge from './TypeBadge.astro';
+import YouTubeEmbed from './YouTubeEmbed.astro';
+import { FileSize } from '../utils/file-size';
+import { getResourceStatus, type SessionEntry } from '../utils/collection-detail';
+
+interface Props {
+	entry: SessionEntry;
+}
+
+const { entry }: Props = Astro.props;
+const { title, date, type, agenda, minutes, video } = entry.data;
+
+const describeFile = (href?: string) => {
+	if (!href || href === 'pending') return {};
+	const fileName = href.split('/').pop() ?? href;
+	const extension = fileName.split('.').pop()?.toLowerCase() ?? '';
+	return {
+		href: encodeURI(href),
+		fileName,
+		fileSize: FileSize.getFromPublicHref(href),
+		isWord: extension === 'doc' || extension === 'docx',
+	};
+};
+
+const agendaFile = describeFile(agenda);
+const minutesFile = describeFile(minutes);
+const minutesTone = type === 'extraordinary' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700';
+
+const videoStatus = getResourceStatus(video);
+const videoId = videoStatus === 'available' ? video : undefined;
+---
+
+<Layout title={title}>
+	<main class="mx-auto max-w-[768px] px-4 py-8">
+		<article>
+			<div class="markdown-content">
+				<PageHeader title={title} date={date}>
+					<div slot="eyebrow">
+						<TypeBadge type={type} />
+					</div>
+				</PageHeader>
+			</div>
+
+			<section aria-labelledby="session-documents">
+				<h2 id="session-documents" class="mb-3 text-lg font-semibold text-slate-900">Documentos</h2>
+				<div class="paper-surface divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200">
+					<SessionResourceRow
+						name="Orden del día"
+						status={getResourceStatus(agenda)}
+						icon={agendaFile.isWord ? Doc02Icon : ListChecksIcon}
+						tone="bg-orange-50 text-orange-700"
+						href={agendaFile.href}
+						fileName={agendaFile.fileName}
+						fileSize={agendaFile.fileSize}
+					/>
+					<SessionResourceRow
+						name="Acta"
+						status={getResourceStatus(minutes)}
+						icon={FileIcon}
+						tone={minutesTone}
+						href={minutesFile.href}
+						fileName={minutesFile.fileName}
+						fileSize={minutesFile.fileSize}
+					/>
+				</div>
+			</section>
+
+			<section aria-labelledby="session-video" class="mt-10">
+				<div class="mb-3 flex items-baseline justify-between gap-4">
+					<h2 id="session-video" class="text-lg font-semibold text-slate-900">Grabación</h2>
+					{videoId && (
+						<a
+							href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-slate-600 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+						>
+							Ver en YouTube
+							<HugeIcon
+								icon={ArrowUpRight01Icon}
+								aria-hidden="true"
+								class="size-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+							/>
+						</a>
+					)}
+				</div>
+				{videoId ? (
+					<div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-[0_8px_24px_-12px_rgb(15_23_42/0.35)]">
+						<YouTubeEmbed videoId={videoId} title={`Video de la ${title}`} />
+					</div>
+				) : (
+					<div class="paper-surface overflow-hidden rounded-xl border border-slate-200">
+						<SessionResourceRow
+							name="Video de la sesión"
+							status={videoStatus}
+							icon={YoutubeIcon}
+							tone="bg-red-50 text-red-600"
+							unavailableLabel="Esta sesión no cuenta con grabación"
+						/>
+					</div>
+				)}
+			</section>
+		</article>
+	</main>
+</Layout>

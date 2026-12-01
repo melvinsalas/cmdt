@@ -2,9 +2,10 @@
 interface Props {
 	videoId: string;
 	title: string;
+	class?: string;
 }
 
-const { videoId, title } = Astro.props;
+const { videoId, title, class: className } = Astro.props;
 const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}`;
 ---
 
@@ -15,5 +16,5 @@ const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId
 	referrerpolicy="strict-origin-when-cross-origin"
 	allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 	allowfullscreen
-	class="mt-8 aspect-video w-full rounded-lg border-0"
+	class:list={['block aspect-video w-full border-0', className]}
 ></iframe>

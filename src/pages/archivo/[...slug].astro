@@ -1,17 +1,17 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import CollectionDetailPage from '../../components/CollectionDetailPage.astro';
-import { buildCollectionStaticPaths } from '../../utils/collection-detail';
+import SessionDetailPage from '../../components/SessionDetailPage.astro';
+import { buildCollectionStaticPaths, type ArchiveEntry, type SessionEntry } from '../../utils/collection-detail';
 
 export async function getStaticPaths() {
 	return buildCollectionStaticPaths();
 }
 
 interface Props {
-	entry: CollectionEntry<'archive'>;
+	entry: ArchiveEntry | SessionEntry;
 }
 
 const { entry } = Astro.props;
 ---
 
-<CollectionDetailPage entry={entry} />
+{entry.collection === 'sessions' ? <SessionDetailPage entry={entry} /> : <CollectionDetailPage entry={entry} />}

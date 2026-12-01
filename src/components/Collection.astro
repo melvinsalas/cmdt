@@ -1,13 +1,10 @@
 ---
 import DataTable from './DataTable.astro';
-import type { ResourceStatus } from './StatusIcon.astro';
-import { getCollection, type CollectionEntry } from 'astro:content';
-
-type ArchiveType = CollectionEntry<'archive'>['data']['type'];
+import { getCollectionRecords, type RecordType } from '../utils/collection-detail';
 
 type Props = {
 	baseUri: string;
-	types?: ArchiveType[];
+	types?: RecordType[];
 	emptyMessage?: string;
 	limit?: number;
 	enableYearFilter?: boolean;
@@ -25,10 +22,6 @@ const {
 	showStatus = false,
 }: Props = Astro.props;
 
-// Una sesión con el badge "missing" aún está en proceso: lo que falte queda "pendiente".
-const resolveStatus = (hasResource: boolean, inProgress: boolean): ResourceStatus =>
-	hasResource ? 'available' : inProgress ? 'pending' : 'unavailable';
-
 const normalizeBaseUri = (value: string): string => {
 	const trimmed = value.trim();
 	if (!trimmed) return '';
@@ -37,28 +30,12 @@ const normalizeBaseUri = (value: string): string => {
 };
 
 const normalizedBaseUri = normalizeBaseUri(baseUri);
-const entries = await getCollection('archive', ({ data }) => !types || types.includes(data.type));
+const records = await getCollectionRecords(types);
 
-const data = entries
-	.map((entry) => {
-		const routeSlug = entry.id.replace(/\.(md|mdx)$/, '');
-		const badges = entry.data.badges ?? [];
-		const inProgress = badges.includes('missing');
-
-		return {
-			status: {
-				orden: resolveStatus(badges.includes('orden'), inProgress),
-				acta: resolveStatus((entry.data.files?.length ?? 0) > 0, inProgress),
-				video: resolveStatus(badges.includes('video'), inProgress),
-			},
-			title: entry.data.title,
-			date: new Date(entry.data.date),
-			type: entry.data.type,
-			badges: entry.data.badges,
-			href: encodeURI(`${normalizedBaseUri}/${routeSlug}/`),
-		};
-	})
-	.sort((a, b) => b.date.getTime() - a.date.getTime());
+const data = records.map(({ slug, ...record }) => ({
+	...record,
+	href: encodeURI(`${normalizedBaseUri}/${slug}/`),
+}));
 
 const safeLimit = Number.isInteger(limit) && (limit as number) > 0 ? (limit as number) : undefined;
 const visibleData = safeLimit ? data.slice(0, safeLimit) : data;
