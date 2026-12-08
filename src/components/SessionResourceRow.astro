@@ -15,7 +15,6 @@ interface Props {
 	fileName?: string;
 	fileSize?: string;
 	actionLabel?: string;
-	unavailableLabel?: string;
 }
 
 const {
@@ -27,7 +26,6 @@ const {
 	fileName,
 	fileSize,
 	actionLabel = 'Abrir',
-	unavailableLabel = 'No disponible para esta sesión',
 }: Props = Astro.props;
 
 const isLink = status === 'available' && href;
@@ -36,7 +34,12 @@ const Tag = isLink ? 'a' : 'div';
 const tileIcon = status === 'available' ? icon : status === 'pending' ? ClockFadingIcon : MinusSignIcon;
 const tileTone =
 	status === 'available' ? tone : status === 'pending' ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 text-slate-400';
-const statusText = status === 'pending' ? 'Pendiente de aprobación' : status === 'unavailable' ? unavailableLabel : undefined;
+const statusText =
+	status === 'pending'
+		? 'Próximamente disponible'
+		: status === 'unavailable'
+			? `Esta sesión no cuenta con ${name.toLowerCase()}`
+			: undefined;
 ---
 
 <Tag
