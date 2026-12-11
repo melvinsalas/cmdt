@@ -97,11 +97,10 @@ const videoId = videoStatus === 'available' ? video : undefined;
 				) : (
 					<div class="paper-surface overflow-hidden rounded-xl border border-slate-200">
 						<SessionResourceRow
-							name="Video de la sesión"
+							name="Grabación"
 							status={videoStatus}
 							icon={YoutubeIcon}
 							tone="bg-red-50 text-red-600"
-							unavailableLabel="Esta sesión no cuenta con grabación"
 						/>
 					</div>
 				)}
