@@ -14,19 +14,20 @@ interface Props {
 	year: number;
 	/** Sessions of the year, any order; drawn oldest to newest. */
 	sessions: StripSession[];
+	/** Date of the oldest session in the archive; weeks before it are "not in the archive", not "no session". */
+	recordsStart?: Date;
 	hidden?: boolean;
 }
 
-const { year, sessions, hidden = false }: Props = Astro.props;
+const { year, sessions, recordsStart, hidden = false }: Props = Astro.props;
 const ordered = [...sessions].sort((a, b) => a.date.getTime() - b.date.getTime());
 
 /*
- * Every session lands in exactly one category: published minutes are counted by
- * session type; pending minutes form their own category whatever the type.
+ * Colour is the session type. A session whose minutes are still pending keeps its type colour
+ * but is drawn as an outline only; "sin acta" is a gray outline and appears only if it exists.
  */
-type Category = 'ordinary' | 'extraordinary' | 'pending' | 'unavailable';
+type Category = 'ordinary' | 'extraordinary' | 'unavailable';
 const categoryOf = (session: StripSession): Category => {
-	if (session.minutes === 'pending') return 'pending';
 	if (session.minutes === 'unavailable') return 'unavailable';
 	return session.type === 'extraordinary' ? 'extraordinary' : 'ordinary';
 };
@@ -34,7 +35,6 @@ const categoryOf = (session: StripSession): Category => {
 const categories: { key: Category; label: string; tick: string }[] = [
 	{ key: 'ordinary', label: 'Ordinarias', tick: 'tick-ordinary' },
 	{ key: 'extraordinary', label: 'Extraordinarias', tick: 'tick-extraordinary' },
-	{ key: 'pending', label: 'Pendientes', tick: 'tick-pending' },
 	{ key: 'unavailable', label: 'Sin acta', tick: 'tick-unavailable' },
 ];
 const tickFor = Object.fromEntries(categories.map((category) => [category.key, category.tick])) as Record<Category, string>;
@@ -49,17 +49,129 @@ const statusText: Record<ResourceStatus, string> = {
 	unavailable: 'Sin acta',
 };
 
-const first = ordered[0];
-const last = ordered.at(-1);
+/*
+ * Calendar of the year in Sunday-to-Saturday columns. The first column starts on the Sunday on
+ * or before 1 January, so every week of the year gets exactly one column (53 or 54).
+ */
+const DAY = 86_400_000;
+const WEEK = 7 * DAY;
+const jan1 = Date.UTC(year, 0, 1);
+const dec31 = Date.UTC(year, 11, 31);
+const gridStart = jan1 - new Date(jan1).getUTCDay() * DAY;
+const weekIndex = (time: number) => Math.floor((time - gridStart) / WEEK);
+const weekCount = weekIndex(dec31) + 1;
+const now = Date.now();
+const startOfRecords = recordsStart?.getTime();
+
+const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const monthNames = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const dayMonth = (time: number) => {
+	const date = new Date(time);
+	return `${String(date.getUTCDate()).padStart(2, '0')} ${monthNames[date.getUTCMonth()]}`;
+};
+
+const categoryColor: Record<Category, string> = {
+	ordinary: 'var(--color-ordinary-mark)',
+	extraordinary: 'var(--color-extraordinary-mark)',
+	unavailable: 'var(--color-off-mark)',
+};
+
+/*
+ * One cell per day, GitHub-calendar style: rows are weekdays (Sunday first), columns are weeks.
+ * Days outside the year are left out; the grid position comes from the date itself.
+ */
+const days = Array.from({ length: weekCount * 7 }, (_, index) => {
+	const time = gridStart + index * DAY;
+	const inYear = time >= jan1 && time <= dec31;
+	const items = ordered.filter((session) => session.date.getTime() === time);
+	const before = startOfRecords !== undefined && time < startOfRecords;
+	const future = !items.length && time > now;
+	const date = new Date(time);
+	const label = `${dayNames[date.getUTCDay()]} ${dayMonth(time)} ${year}`;
+	// Only days with a session carry a tooltip.
+	const meta = items
+		.map((session) => {
+			const note = session.minutes === 'available' ? '' : ` · ${statusText[session.minutes].toLowerCase()}`;
+			return `${session.title}${note}`;
+		})
+		.join('\n');
+	// Two sessions on one day (rare) share the cell as diagonal stripes of both colours.
+	const categoriesToday = [...new Set(items.map(categoryOf))];
+	const mixed =
+		categoriesToday.length > 1
+			? `background: repeating-linear-gradient(135deg, ${categoriesToday
+					.map((key, i) => `${categoryColor[key]} ${i * 3}px ${(i + 1) * 3}px`)
+					.join(', ')});`
+			: undefined;
+	return {
+		time,
+		inYear,
+		items,
+		before,
+		future,
+		label,
+		meta,
+		column: Math.floor(index / 7) + 2,
+		row: (index % 7) + 2,
+		single: categoriesToday.length === 1 ? categoriesToday[0] : undefined,
+		pending: items.length > 0 && items.every((session) => session.minutes === 'pending'),
+		mixed,
+	};
+}).filter((day) => day.inYear);
+
+const months = monthNames.map((name, month) => ({ name, column: weekIndex(Date.UTC(year, month, 1)) + 2 }));
+const weekdayLabels = [
+	{ label: 'lun', row: 3 },
+	{ label: 'mié', row: 5 },
+	{ label: 'vie', row: 7 },
+];
+const archiveStartsThisYear = startOfRecords !== undefined && startOfRecords > jan1 && startOfRecords <= dec31;
 ---
 
 <div data-strip data-year={year} hidden={hidden} class="border-b border-line px-4 py-4">
-	<div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-		<p class="m-0 text-sm font-semibold text-ink">
-			Publicación de actas {year}
-			<span class="ml-1 font-normal text-ink-subtle">· {ordered.length} sesiones</span>
-		</p>
-		<dl class="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
+	<div aria-hidden="true">
+		<div class="overflow-x-auto pb-1" data-calendar-scroll>
+			<div class="calendar grid gap-[2px] sm:gap-[3px]" style={`--weeks: ${weekCount}`}>
+				{months.map((month) => (
+					<span class="text-xs leading-none whitespace-nowrap text-ink-subtle" style={`grid-column: ${month.column}; grid-row: 1`}>
+						{month.name}
+					</span>
+				))}
+				{weekdayLabels.map((day) => (
+					<span
+						class="pr-1.5 text-xs leading-none text-ink-subtle"
+						style={`grid-column: 1; grid-row: ${day.row}; align-self: center`}
+					>
+						{day.label}
+					</span>
+				))}
+				{days.map((day) => (
+					<span
+						class:list={[
+							'tick aspect-square rounded-[2px]',
+							day.items.length > 0 && 'strip-tick',
+							day.single && tickFor[day.single],
+							day.pending && 'tick-hollow',
+							!day.items.length && (day.before ? 'day-before' : 'week-empty'),
+						]}
+						style={`grid-column: ${day.column}; grid-row: ${day.row};${day.mixed ? ` ${day.mixed}` : ''}`}
+						data-day={day.time}
+						data-future={day.future && !day.before ? '' : undefined}
+						data-tip-title={day.items.length ? day.label : undefined}
+						data-tip-meta={day.items.length ? day.meta : undefined}
+					></span>
+				))}
+			</div>
+		</div>
+	</div>
+
+	<div class="mt-2 flex flex-wrap items-start justify-between gap-x-6 gap-y-1">
+		{archiveStartsThisYear && (
+			<p class="m-0 text-xs text-ink-subtle">
+				El archivo de sesiones inicia el {formatDateEsMedium(recordsStart!)}; los días anteriores no tienen registro.
+			</p>
+		)}
+		<dl class="m-0 ml-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted" aria-label={`Sesiones ${year}`}>
 			{legend.map((entry) => (
 				<div class="flex items-center gap-1.5">
 					<span class:list={['tick size-2.5 rounded-[2px]', entry.tick]} aria-hidden="true"></span>
@@ -69,25 +181,26 @@ const last = ordered.at(-1);
 			))}
 		</dl>
 	</div>
-
-	{ordered.length > 0 && (
-		<>
-			<div class="mt-3 flex items-stretch gap-px sm:gap-[3px]" aria-hidden="true">
-				{ordered.map((session) => (
-					<span
-						class:list={[
-							'strip-tick tick h-8 min-w-[2px] flex-1 rounded-[2px]',
-							tickFor[categoryOf(session)],
-						]}
-						data-tip-title={session.title}
-						data-tip-meta={`${formatDateEsMedium(session.date)} · ${statusText[session.minutes]}`}
-					></span>
-				))}
-			</div>
-			<div class="mt-1.5 flex justify-between text-xs text-ink-subtle tabular-nums" aria-hidden="true">
-				<span>{first && formatDateEsMedium(first.date)}</span>
-				<span>{last && formatDateEsMedium(last.date)}</span>
-			</div>
-		</>
-	)}
 </div>
+
+<script>
+	// Pages are static: re-check which empty days are still to come when the page is viewed.
+	const now = Date.now();
+	document.querySelectorAll<HTMLElement>('[data-day].week-empty').forEach((day) => {
+		day.toggleAttribute('data-future', Number(day.dataset.day) > now);
+	});
+
+	// On narrow screens the calendar scrolls sideways: keep the latest session in view.
+	const revealLatest = () => {
+		document.querySelectorAll<HTMLElement>('[data-calendar-scroll]').forEach((scroller) => {
+			if (scroller.scrollWidth <= scroller.clientWidth || scroller.offsetParent === null) return;
+			const sessions = scroller.querySelectorAll<HTMLElement>('.tick-ordinary, .tick-extraordinary, [style*="gradient"]');
+			const latest = sessions[sessions.length - 1];
+			if (latest) scroller.scrollLeft = latest.offsetLeft - scroller.clientWidth + latest.offsetWidth * 4;
+		});
+	};
+	revealLatest();
+	document.addEventListener('change', (event) => {
+		if ((event.target as HTMLElement).matches('[data-year-select]')) requestAnimationFrame(revealLatest);
+	});
+</script>

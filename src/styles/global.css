@@ -115,21 +115,54 @@
  * no minutes is a hollow gray outline. The hatch and the outline keep state off hue alone.
  */
 .tick-ordinary {
-	background-color: var(--color-ordinary-mark);
+	--tick: var(--color-ordinary-mark);
+	background-color: var(--tick);
 }
 
 .tick-extraordinary {
-	background-color: var(--color-extraordinary-mark);
+	--tick: var(--color-extraordinary-mark);
+	background-color: var(--tick);
 }
 
-.tick-pending {
-	background: repeating-linear-gradient(135deg, var(--color-pending-mark) 0 3px, #f6dcae 3px 5px);
-	box-shadow: inset 0 0 0 1px var(--color-pending-mark);
+/* Minutes still pending: the session keeps its type colour as an outline, with no fill. */
+.tick-hollow {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1.5px var(--tick);
 }
 
 .tick-unavailable {
 	background-color: transparent;
 	box-shadow: inset 0 0 0 1.5px var(--color-off-mark);
+}
+
+/* Day-by-day calendar of the status strip (rows are weekdays, columns are weeks). */
+/* Narrow screens: fixed 12px cells that scroll sideways. From 640px the year fits the panel width. */
+.calendar {
+	grid-template-columns: auto repeat(var(--weeks), 0.75rem);
+	width: max-content;
+}
+
+@media (min-width: 640px) {
+	.calendar {
+		grid-template-columns: auto repeat(var(--weeks), minmax(0, 1fr));
+		width: auto;
+	}
+}
+
+.week-empty {
+	background-color: var(--color-off-soft);
+}
+
+.week-empty[data-future] {
+	background-color: transparent;
+	outline: 1px dashed var(--color-line-strong);
+	outline-offset: -1px;
+}
+
+.day-before {
+	background-color: transparent;
+	outline: 1px dotted var(--color-line);
+	outline-offset: -1px;
 }
 
 /* Native selects, drawn in the panel vocabulary. */
@@ -391,7 +424,7 @@
 	--pf-border-focus: var(--color-action);
 	--pf-outline-focus: var(--color-action);
 	--pf-hover: var(--color-panel-muted);
-	--pf-mark: #fbe6b5;
+	--pf-mark: var(--color-ink); /* Pagefind uses this as the matched words' text colour, not a background */
 	--pf-border-radius: 6px;
 	--pf-input-height: 40px;
 	--pf-result-title-font-size: 15px;

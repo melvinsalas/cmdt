@@ -55,6 +55,7 @@ const types = Array.from(new Set(sortedData.map((row) => row.type).filter(Boolea
 const showTypeFilter = filterByYear && types.length > 1;
 
 const stripYears = showStatus ? (filterByYear ? years : [latestYear]) : [];
+const recordsStart = sortedData.filter((row) => row.status).at(-1)?.date;
 const stripSessions = (year: number) =>
 	sortedData
 		.filter((row) => row.status && row.date.getFullYear() === year)
@@ -106,7 +107,7 @@ const selectClass =
 		</div>
 
 		{stripYears.map((year) => (
-			<StatusStrip year={year} sessions={stripSessions(year)} hidden={year !== latestYear} />
+			<StatusStrip year={year} sessions={stripSessions(year)} recordsStart={recordsStart} hidden={year !== latestYear} />
 		))}
 
 		<div class="overflow-x-auto">
@@ -207,7 +208,7 @@ const selectClass =
 			class="pointer-events-none fixed z-50 hidden max-w-64 rounded-md bg-ink px-2.5 py-1.5 text-xs leading-snug text-white shadow-menu"
 		>
 			<span data-tip-title class="block font-semibold"></span>
-			<span data-tip-meta class="block text-[#c9ced6]"></span>
+			<span data-tip-meta class="block whitespace-pre-line text-[#c9ced6]"></span>
 		</div>
 	</section>
 )}
