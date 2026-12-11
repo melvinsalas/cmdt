@@ -1,47 +1,44 @@
 ---
+import { ArrowRight01Icon, ExternalLinkIcon } from '@hugeicons/core-free-icons';
+import HugeIcon from './HugeIcon.astro';
+import type { MenuIconName } from '../data/menus';
+import { menuIcons } from '../utils/menu-icons';
+
 type Props = {
 	href: string;
 	text: string;
 	description?: string;
+	/** Kept for older content; emoji are not rendered. Use `icon` instead. */
 	emoji?: string;
+	icon?: MenuIconName;
 	external?: boolean;
+	/** A row inside a parent panel (quick-links list) instead of a standalone card. */
+	row?: boolean;
 };
 
-const { href, text, description, emoji, external = false }: Props = Astro.props;
+const { href, text, description, icon, external = false, row = false }: Props = Astro.props;
+// Content writes a trailing arrow into link text; the row draws its own.
+const label = text.replace(/\s*[→>]+\s*$/, '');
 ---
 
 <a
 	href={href}
 	target={external ? '_blank' : undefined}
 	rel={external ? 'noopener noreferrer' : undefined}
-	class="boton-card-link my-3 flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4 text-slate-900 no-underline transition-colors hover:border-slate-300 hover:bg-slate-100"
+	class:list={['group flex items-start gap-3 px-4 py-3.5 text-ink no-underline transition-colors hover:bg-panel-muted hover:text-ink', row ? 'rounded-none' : 'panel my-2 hover:border-line-strong']}
 >
-	{emoji && <span class="boton-card-emoji text-2xl leading-none" aria-hidden="true">{emoji}</span>}
-	<span class="boton-card-content flex flex-col gap-1">
-		<span class="boton-card-text font-medium">{text}</span>
-		{description && <span class="boton-card-description text-sm leading-6 text-slate-600">{description}</span>}
+	{icon && (
+		<span class="mt-px grid size-8 shrink-0 place-items-center rounded-md border border-line bg-canvas text-ink-muted group-hover:text-action">
+			<HugeIcon icon={menuIcons[icon]} aria-hidden="true" class="size-4" />
+		</span>
+	)}
+	<span class="flex min-w-0 flex-1 flex-col gap-0.5">
+		<span class="text-sm leading-6 font-semibold group-hover:text-action">{label}</span>
+		{description && <span class="text-sm leading-relaxed text-ink-muted">{description}</span>}
 	</span>
+	<HugeIcon
+		icon={external ? ExternalLinkIcon : ArrowRight01Icon}
+		aria-hidden="true"
+		class="mt-1 size-4 shrink-0 text-ink-subtle transition-transform group-hover:translate-x-0.5 group-hover:text-action"
+	/>
 </a>
-
-<style>
-	.boton-card-link {
-		align-items: flex-start;
-	}
-
-	.boton-card-link:hover {
-		text-decoration: none;
-	}
-
-	.boton-card-link:hover .boton-card-text {
-		text-decoration: underline;
-	}
-
-	.boton-card-link:hover .boton-card-description {
-		text-decoration: none;
-	}
-
-	.boton-card-emoji {
-		display: inline-block;
-		text-decoration: none;
-	}
-</style>

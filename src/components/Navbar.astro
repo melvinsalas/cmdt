@@ -1,175 +1,106 @@
 ---
-const { brand = "Home" } = Astro.props;
+import { Cancel01Icon, Menu01Icon } from '@hugeicons/core-free-icons';
+import HugeIcon from './HugeIcon.astro';
+import SearchButton from './SearchButton.astro';
+import SideNav from './SideNav.astro';
+import logo from '../assets/logo_alt_96x96.png';
+import { SITE_NAME } from '../data/site';
 
-import MenuItem from "./MenuItem.astro";
-import SearchButton from "./SearchButton.astro";
-import HugeIcon from "./HugeIcon.astro";
-import { menus } from "../data/menus";
-import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
-import logo from "../assets/logo_alt_96x96.png";
+const { brand = 'Inicio' } = Astro.props;
 ---
 
-<header class="paper-surface relative z-[60] border-b border-slate-200 px-4 py-3">
-	<nav
-		class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-4 text-sm font-medium text-slate-700"
-	>
-		<a
-			class="inline-flex items-center gap-2 self-center rounded px-2 py-1 text-slate-900 hover:bg-slate-100"
-			href="/"
+<header class="sticky top-0 z-40 h-14 border-b border-line bg-panel">
+	<div class="flex h-full items-center gap-3 px-3 sm:px-4">
+		<button
+			type="button"
+			class="inline-flex size-9 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink lg:hidden"
+			aria-label="Abrir menú"
+			aria-controls="nav-drawer"
+			aria-expanded="false"
+			data-drawer-open
 		>
-			<img src={logo.src} alt="Logo" class="h-8 w-8 object-contain" />
-			<span class="text-xl font-semibold leading-none">{brand}</span>
+			<HugeIcon icon={Menu01Icon} aria-hidden="true" class="size-5" />
+		</button>
+
+		<a href="/" class="flex min-w-0 items-center gap-2.5 rounded-md py-1 pr-2 text-ink no-underline hover:text-ink">
+			<img src={logo.src} alt="" width="28" height="28" class="size-7 shrink-0 object-contain" />
+			<span class="truncate text-[0.9375rem] font-semibold">{brand}</span>
+			<span class="hidden h-4 w-px shrink-0 bg-line-strong xl:block" aria-hidden="true"></span>
+			<span class="hidden truncate text-sm text-ink-subtle xl:block">{SITE_NAME}</span>
 		</a>
 
-		<div class="ml-auto flex items-center gap-2 md:hidden">
+		<div class="ml-auto flex items-center">
 			<SearchButton />
-			<details class="group relative" id="mobile-menu">
-				<summary
-					class="inline-flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-slate-200 text-slate-700 marker:content-none hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
-				>
-					<HugeIcon icon={Menu01Icon} aria-hidden="true" class="h-5 w-5 group-open:hidden" />
-					<HugeIcon icon={Cancel01Icon} aria-hidden="true" class="hidden h-5 w-5 group-open:block" />
-				</summary>
-
-				<div
-					class="paper-surface fixed right-0 top-0 z-[80] h-full w-[min(22rem,calc(100vw-2rem))] overflow-y-auto border-l border-slate-200 px-4 py-3"
-					id="mobile-nav-accordion"
-				>
-					<div class="mb-4 flex items-center justify-end">
-						<button
-							id="mobile-close-btn"
-							class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900"
-							aria-label="Cerrar menú"
-						>
-							<HugeIcon icon={Cancel01Icon} aria-hidden="true" class="h-5 w-5" />
-						</button>
-					</div>
-					{
-						menus.map((menu, index) => (
-							<div class:list={[index > 0 && "mt-4"]}>
-								<p class="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-									{menu.title}
-								</p>
-								{menu.items.map((item) => (
-									<MenuItem {...item} />
-								))}
-							</div>
-						))
-					}
-				</div>
-			</details>
 		</div>
-
-		<div class="hidden items-center gap-4 md:flex" id="desktop-nav-menus">
-			<SearchButton />
-			{
-				menus.map((menu) => (
-					<details class="group relative">
-						<summary class="inline-flex cursor-pointer list-none items-center rounded px-2 py-1 marker:content-none hover:bg-slate-100 hover:text-slate-900">
-							<span>{menu.title}</span>
-						</summary>
-						<div class="desktop-submenu animate-surface absolute right-0 top-full z-[70] min-w-80 pt-2">
-							<div class="paper-surface-soft rounded-xl border border-slate-200 p-2">
-								{menu.items.map((item) => (
-									<MenuItem {...item} />
-								))}
-							</div>
-						</div>
-					</details>
-				))
-			}
-		</div>
-	</nav>
+	</div>
 </header>
 
-<div
-	id="mobile-backdrop"
-	class="fixed inset-0 z-[50] hidden bg-black/50 md:hidden"
+<dialog
+	id="nav-drawer"
+	aria-label="Menú"
+	class="m-0 h-dvh max-h-none w-[min(18rem,calc(100vw-3rem))] max-w-none border-r border-line bg-panel p-0 text-ink backdrop:bg-ink/40 lg:hidden"
 >
-</div>
+	<div class="flex h-14 items-center justify-between border-b border-line px-3">
+		<span class="flex items-center gap-2.5 text-[0.9375rem] font-semibold">
+			<img src={logo.src} alt="" width="28" height="28" class="size-7 object-contain" />
+			{brand}
+		</span>
+		<button
+			type="button"
+			class="inline-flex size-9 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink"
+			aria-label="Cerrar menú"
+			data-drawer-close
+		>
+			<HugeIcon icon={Cancel01Icon} aria-hidden="true" class="size-5" />
+		</button>
+	</div>
+	<div class="px-3 py-4">
+		<SideNav id="drawer-nav" />
+	</div>
+</dialog>
 
 <script>
-	const desktopWrapper =
-		document.querySelector<HTMLElement>("#desktop-nav-menus");
+	const drawer = document.querySelector<HTMLDialogElement>('#nav-drawer');
+	const openButton = document.querySelector<HTMLButtonElement>('[data-drawer-open]');
 
-	const getDirectDetails = (container: HTMLElement) => [
-		...container.querySelectorAll<HTMLDetailsElement>(":scope > details"),
-	];
+	if (drawer && openButton) {
+		const setExpanded = (value: boolean) => openButton.setAttribute('aria-expanded', String(value));
 
-	const closeSiblings = (
-		items: HTMLDetailsElement[],
-		current: HTMLDetailsElement,
-	) => {
-		items.forEach((item) => {
-			if (item !== current) item.open = false;
+		openButton.addEventListener('click', () => {
+			drawer.showModal();
+			setExpanded(true);
 		});
-	};
-
-	if (desktopWrapper) {
-		const desktopMenus = getDirectDetails(desktopWrapper);
-		const closeDesktopMenus = () => {
-			desktopMenus.forEach((menu) => (menu.open = false));
-		};
-		const menuFromTarget = (target: EventTarget | null) =>
-			target instanceof Element
-				? target.closest<HTMLDetailsElement>("#desktop-nav-menus > details")
-				: null;
-		const syncDesktopMenus = (target: EventTarget | null) => {
-			const activeMenu = menuFromTarget(target);
-			desktopMenus.forEach((menu) => (menu.open = menu === activeMenu));
-		};
-
-		desktopMenus.forEach((menu) => {
-			menu.addEventListener("toggle", () => {
-				if (menu.open) closeSiblings(desktopMenus, menu);
-			});
+		drawer.querySelector('[data-drawer-close]')?.addEventListener('click', () => drawer.close());
+		drawer.addEventListener('close', () => setExpanded(false));
+		// A click on the backdrop lands on the dialog element itself.
+		drawer.addEventListener('click', (event) => {
+			if (event.target === drawer) drawer.close();
 		});
-
-		desktopWrapper.addEventListener("mouseover", (event) => {
-			syncDesktopMenus(event.target);
+		window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+			if (event.matches && drawer.open) drawer.close();
 		});
-		desktopWrapper.addEventListener("focusin", (event) => {
-			syncDesktopMenus(event.target);
-		});
-		desktopWrapper.addEventListener("mouseleave", closeDesktopMenus);
 	}
 
-	const mobileMenu =
-		document.querySelector<HTMLDetailsElement>("#mobile-menu");
-	const backdrop = document.querySelector<HTMLElement>("#mobile-backdrop");
-	const closeBtn =
-		document.querySelector<HTMLButtonElement>("#mobile-close-btn");
-
-	const closeMobileMenu = () => {
-		if (mobileMenu) mobileMenu.open = false;
-	};
-
-	if (mobileMenu && backdrop) {
-		const mobileBreakpoint = window.matchMedia("(max-width: 767px)");
-		const syncMobileMenu = () => {
-			const isOpen = mobileMenu.open && mobileBreakpoint.matches;
-
-			backdrop.classList.toggle("hidden", !mobileMenu.open);
-			document.body.style.overflow = isOpen ? "hidden" : "";
-		};
-
-		mobileMenu.addEventListener("toggle", syncMobileMenu);
-		mobileBreakpoint.addEventListener("change", () => {
-			if (!mobileBreakpoint.matches) closeMobileMenu();
-			syncMobileMenu();
-		});
-		window.addEventListener("pageshow", syncMobileMenu);
-		backdrop.addEventListener("click", closeMobileMenu);
-	}
-
-	closeBtn?.addEventListener("click", closeMobileMenu);
+	// "/" jumps to the search page from anywhere outside a text field.
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+		const target = event.target as HTMLElement | null;
+		if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+		if (window.location.pathname.startsWith('/buscador')) return;
+		event.preventDefault();
+		window.location.href = '/buscador';
+	});
 </script>
 
 <style>
-	@media (min-width: 768px) {
-		#desktop-nav-menus:hover > details:not(:hover) > .desktop-submenu,
-		#desktop-nav-menus:not(:hover) > details:not(:focus-within) > .desktop-submenu {
-			display: none;
+	dialog[open] {
+		animation: drawer-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	@keyframes drawer-in {
+		from {
+			transform: translateX(-12px);
+			opacity: 0.6;
 		}
 	}
 </style>

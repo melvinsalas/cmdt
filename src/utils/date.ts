@@ -89,3 +89,12 @@ export function formatDateEsShort(value: string | Date): string {
 	}
 	return `${parts.day}/${String(parts.monthIndex + 1).padStart(2, '0')}/${yearShort}`;
 }
+
+/** "08 dic 2026": compact, unambiguous, and tabular-friendly for tables. */
+export function formatDateEsMedium(value: string | Date): string {
+	const parts = parseDateParts(value);
+	if (parts.monthIndex < 0) {
+		return parts.rawValue;
+	}
+	return `${parts.day} ${monthNamesShort[parts.monthIndex]} ${parts.year}`;
+}

@@ -5,7 +5,6 @@ description: Trabajamos para servirle
 ---
 
 import Collection from '@components/Collection.astro';
-import Columns from '@components/Columns.astro';
 import Button from '@components/Button.astro';
 
 ## Transparencia de Información
@@ -20,22 +19,14 @@ Nos preocupamos por informar a la población sobre nuestro trabajo, por lo que t
 	limit={10}
 	enableYearFilter={false}
 	heading='Últimas Actas Municipales'
+	footerHref="/transparencia/actas"
+	footerText="Ir a Actas Municipales"
 />
-
-<Columns columns={2} mobileColumns={1} gap="1rem">
-	<div class="md:col-start-2">
-		<Button href="/transparencia/actas" text="Ir a Actas Municipales →" emoji="📚" />
-	</div>
-</Columns>
 
 ## Otras Secciones
 
-<Columns columns={2} mobileColumns={1} gap="1rem">
-	<div>
-		<Button href="/nosotros" text="Sobre Nosotros" emoji="🏛️" />
-		<Button href="/covid-19" text="Información sobre COVID-19" emoji="🦠" />
-	</div>
-	<div>
-		<Button href="/contacto" text="Formas de Contacto" emoji="☎️" description="Para servirle mejor, puede comunicarse con nosotros consultando nuestro directorio interno o rellenando nuestro formulario de contacto." />
-	</div>
-</Columns>
+<div class="panel divide-y divide-line overflow-hidden">
+	<Button row href="/nosotros" text="Sobre Nosotros" icon="landmark" />
+	<Button row href="/covid-19" text="Información sobre COVID-19" icon="heart" />
+	<Button row href="/contacto" text="Formas de Contacto" icon="phone-call" description="Para servirle mejor, puede comunicarse con nosotros consultando nuestro directorio interno o rellenando nuestro formulario de contacto." />
+</div>

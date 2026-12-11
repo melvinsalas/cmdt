@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
+import SideNav from '../components/SideNav.astro';
 import Footbar from '../components/Footbar.astro';
 import ThirdPartyScripts from '../components/ThirdPartyScripts.astro';
 import socialImage from '../assets/logo.png';
@@ -22,6 +23,7 @@ const socialImageURL = Astro.site ? new URL(socialImage.src, Astro.site) : new U
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
+		<meta name="theme-color" content="#ffffff" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="canonical" href={canonicalURL} />
 		<meta name="generator" content={Astro.generator} />
@@ -45,9 +47,29 @@ const socialImageURL = Astro.site ? new URL(socialImage.src, Astro.site) : new U
 		<title>{documentTitle}</title>
 		<ThirdPartyScripts />
 	</head>
-	<body>
+	<body class="min-h-dvh bg-canvas">
+		<a
+			href="#contenido"
+			class="sr-only rounded-md bg-panel px-3 py-2 text-sm font-semibold focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+		>
+			Saltar al contenido
+		</a>
 		<Navbar brand={SITE_BRAND} />
-		<slot />
-		<Footbar />
+		<div class="flex">
+			<div class="hidden w-60 shrink-0 border-r border-line bg-panel lg:block">
+				<aside
+					class="sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto px-3 py-4"
+					data-pagefind-ignore="all"
+				>
+					<SideNav id="side-nav" />
+				</aside>
+			</div>
+			<div class="flex min-h-[calc(100dvh-3.5rem)] min-w-0 flex-1 flex-col">
+				<div id="contenido" tabindex="-1" class="flex-1 outline-none">
+					<slot />
+				</div>
+				<Footbar />
+			</div>
+		</div>
 	</body>
 </html>

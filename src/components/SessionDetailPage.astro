@@ -8,6 +8,7 @@ import TypeBadge from './TypeBadge.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
 import { FileSize } from '../utils/file-size';
 import { getResourceStatus, type SessionEntry } from '../utils/collection-detail';
+import { trailForRecord } from '../utils/nav';
 
 interface Props {
 	entry: SessionEntry;
@@ -30,31 +31,27 @@ const describeFile = (href?: string) => {
 
 const agendaFile = describeFile(agenda);
 const minutesFile = describeFile(minutes);
-const minutesTone = type === 'extraordinary' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700';
 
 const videoStatus = getResourceStatus(video);
 const videoId = videoStatus === 'available' ? video : undefined;
 ---
 
 <Layout title={title}>
-	<main class="mx-auto max-w-[768px] px-4 py-8">
-		<article>
-			<div class="markdown-content">
-				<PageHeader title={title} date={date}>
-					<div slot="eyebrow">
-						<TypeBadge type={type} />
-					</div>
-				</PageHeader>
-			</div>
+	<main class="px-4 py-6 sm:px-8 sm:py-8">
+		<article class="mx-auto max-w-[1040px] [&>*]:max-w-3xl">
+			<PageHeader title={title} date={date} trail={trailForRecord(type)}>
+				<TypeBadge slot="meta" type={type} />
+			</PageHeader>
 
-			<section aria-labelledby="session-documents">
-				<h2 id="session-documents" class="mb-3 text-lg font-semibold text-slate-900">Documentos</h2>
-				<div class="paper-surface divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200">
+			<section aria-labelledby="session-documents" class="panel overflow-hidden">
+				<h2 id="session-documents" class="m-0 border-b border-line px-4 py-3 text-[0.9375rem] font-semibold text-ink">
+					Documentos
+				</h2>
+				<div class="divide-y divide-line">
 					<SessionResourceRow
 						name="Orden del día"
 						status={getResourceStatus(agenda)}
 						icon={agendaFile.isWord ? Doc02Icon : ListChecksIcon}
-						tone="bg-orange-50 text-orange-700"
 						href={agendaFile.href}
 						fileName={agendaFile.fileName}
 						fileSize={agendaFile.fileSize}
@@ -63,7 +60,6 @@ const videoId = videoStatus === 'available' ? video : undefined;
 						name="Acta"
 						status={getResourceStatus(minutes)}
 						icon={FileIcon}
-						tone={minutesTone}
 						href={minutesFile.href}
 						fileName={minutesFile.fileName}
 						fileSize={minutesFile.fileSize}
@@ -71,38 +67,27 @@ const videoId = videoStatus === 'available' ? video : undefined;
 				</div>
 			</section>
 
-			<section aria-labelledby="session-video" class="mt-10">
-				<div class="mb-3 flex items-baseline justify-between gap-4">
-					<h2 id="session-video" class="text-lg font-semibold text-slate-900">Grabación</h2>
+			<section aria-labelledby="session-video" class="panel mt-6 overflow-hidden">
+				<div class="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
+					<h2 id="session-video" class="m-0 text-[0.9375rem] font-semibold text-ink">Grabación</h2>
 					{videoId && (
 						<a
 							href={`https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="group inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-slate-600 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+							class="inline-flex items-center gap-1 text-sm font-medium no-underline hover:underline"
 						>
 							Ver en YouTube
-							<HugeIcon
-								icon={ArrowUpRight01Icon}
-								aria-hidden="true"
-								class="size-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-							/>
+							<HugeIcon icon={ArrowUpRight01Icon} aria-hidden="true" class="size-4" />
 						</a>
 					)}
 				</div>
 				{videoId ? (
-					<div class="overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-[0_8px_24px_-12px_rgb(15_23_42/0.35)]">
+					<div class="bg-ink">
 						<YouTubeEmbed videoId={videoId} title={`Video de la ${title}`} />
 					</div>
 				) : (
-					<div class="paper-surface overflow-hidden rounded-xl border border-slate-200">
-						<SessionResourceRow
-							name="Grabación"
-							status={videoStatus}
-							icon={YoutubeIcon}
-							tone="bg-red-50 text-red-600"
-						/>
-					</div>
+					<SessionResourceRow name="Grabación" status={videoStatus} icon={YoutubeIcon} />
 				)}
 			</section>
 		</article>

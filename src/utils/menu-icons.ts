@@ -1,0 +1,41 @@
+import {
+	ArchiveRestoreIcon,
+	BankIcon,
+	Building02Icon,
+	Call02Icon,
+	ChatIcon,
+	CheckmarkBadge02Icon,
+	ClipboardPenIcon,
+	FavouriteIcon,
+	FolderOpenIcon,
+	Mail01Icon,
+	NavigationIcon,
+	ThumbsUpIcon,
+	Tree01Icon,
+	UserCheck01Icon,
+	UserIcon,
+	ViewIcon,
+	YoutubeIcon,
+} from '@hugeicons/core-free-icons';
+import type { IconSvgObject } from '@hugeicons/core-free-icons/types';
+import type { MenuIconName } from '../data/menus';
+
+export const menuIcons = {
+	archive: ArchiveRestoreIcon,
+	award: CheckmarkBadge02Icon,
+	map: NavigationIcon,
+	building: Building02Icon,
+	user: UserIcon,
+	'folder-open': FolderOpenIcon,
+	'clipboard-pen': ClipboardPenIcon,
+	'tree-deciduous': Tree01Icon,
+	'user-round-check': UserCheck01Icon,
+	eye: ViewIcon,
+	landmark: BankIcon,
+	heart: FavouriteIcon,
+	'phone-call': Call02Icon,
+	mail: Mail01Icon,
+	'thumbs-up': ThumbsUpIcon,
+	youtube: YoutubeIcon,
+	whatsapp: ChatIcon,
+} satisfies Record<MenuIconName, IconSvgObject>;

@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import FileCallout from './FileCallout.astro';
+import { formatDateEs } from '../utils/date';
 
 type ArchiveType = CollectionEntry<'archive'>['data']['type'];
 
@@ -9,35 +10,29 @@ type Props = {
 	emptyMessage?: string;
 };
 
-const {
-	types,
-	emptyMessage = 'No hay documentos publicados.',
-}: Props = Astro.props;
+const { types, emptyMessage = 'No hay documentos publicados.' }: Props = Astro.props;
 
-const entries = (await getCollection(
-	'archive',
-	({ data }) => !types || types.includes(data.type),
-)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const entries = (await getCollection('archive', ({ data }) => !types || types.includes(data.type))).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
 ---
 
 {entries.length === 0 ? (
-	<p>{emptyMessage}</p>
+	<div class="panel px-4 py-10 text-center text-sm text-ink-muted">{emptyMessage}</div>
 ) : (
-	<div class="divide-y divide-slate-200">
+	<div class="space-y-4">
 		{entries.map((entry) => {
 			const files = entry.data.files ?? [];
-
 			return (
-				<section class="archive-list-item py-6 first:pt-0 last:pb-0">
-					<h2>{entry.data.title}</h2>
-					{entry.data.description && (
-						<p class="text-slate-600">{entry.data.description}</p>
-					)}
+				<section class="panel overflow-hidden">
+					<div class="border-b border-line px-4 py-3">
+						<h2 class="m-0 text-[0.9375rem] font-semibold text-ink">{entry.data.title}</h2>
+						<p class="m-0 mt-0.5 text-xs text-ink-subtle tabular-nums">{formatDateEs(entry.data.date)}</p>
+						{entry.data.description && <p class="m-0 mt-1.5 max-w-[72ch] text-sm text-ink-muted">{entry.data.description}</p>}
+					</div>
 					{files.length > 0 && (
-						<div>
-							{files.map((href) => (
-								<FileCallout href={href} type={entry.data.type} />
-							))}
+						<div class="divide-y divide-line">
+							{files.map((href) => <FileCallout href={href} type={entry.data.type} bare />)}
 						</div>
 					)}
 				</section>
@@ -45,9 +40,3 @@ const entries = (await getCollection(
 		})}
 	</div>
 )}
-
-<style>
-	.archive-list-item h2 {
-		margin-top: 0;
-	}
-</style>

@@ -11,10 +11,10 @@ const encodedLocation = encodeURIComponent(location);
 const mapURL = `https://www.google.com/maps?q=${encodedLocation}&output=embed`;
 ---
 
-<div class="my-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+<div class="panel my-4 overflow-hidden bg-canvas">
 	<div class="aspect-[4/3] sm:aspect-video">
 		<iframe
-			class="block h-full w-full border-0"
+			class="block h-full w-full border-0 rounded-none"
 			title={title}
 			src={mapURL}
 			loading="lazy"

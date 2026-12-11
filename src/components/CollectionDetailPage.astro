@@ -1,12 +1,13 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import FileCallout from "./FileCallout.astro";
-import PageHeader from "./PageHeader.astro";
-import TypeBadge from "./TypeBadge.astro";
-import { render, type CollectionEntry } from "astro:content";
+import Layout from '../layouts/Layout.astro';
+import FileCallout from './FileCallout.astro';
+import PageHeader from './PageHeader.astro';
+import TypeBadge from './TypeBadge.astro';
+import { render, type CollectionEntry } from 'astro:content';
+import { trailForRecord } from '../utils/nav';
 
 interface Props {
-	entry: CollectionEntry<"archive">;
+	entry: CollectionEntry<'archive'>;
 }
 
 const { entry }: Props = Astro.props;
@@ -16,29 +17,28 @@ const files = entry.data.files ?? [];
 ---
 
 <Layout title={entry.data.title} description={description}>
-	<main class="mx-auto max-w-[768px] px-4 py-8">
-		<article class="markdown-content">
+	<main class="px-4 py-6 sm:px-8 sm:py-8">
+		<article class="markdown-content mx-auto max-w-[1040px] [&>*:not(p,ul,ol,blockquote)]:max-w-3xl">
 			<PageHeader
 				title={entry.data.title}
 				description={description}
 				date={entry.data.date}
+				trail={trailForRecord(entry.data.type)}
 			>
-				<div slot="eyebrow">
-					<TypeBadge type={entry.data.type} />
-				</div>
-				{
-					files.length > 0 && (
-						<section class="mt-4">
-							{files.map((href) => (
-								<FileCallout
-									href={href}
-									type={entry.data.type}
-								/>
-							))}
-						</section>
-					)
-				}
+				<TypeBadge slot="meta" type={entry.data.type} />
 			</PageHeader>
+
+			{files.length > 0 && (
+				<section aria-labelledby="record-files" class="panel mb-8 overflow-hidden">
+					<h2 id="record-files" class="m-0 border-b border-line px-4 py-3 text-[0.9375rem] font-semibold text-ink">
+						Documentos
+					</h2>
+					<div class="divide-y divide-line">
+						{files.map((href) => <FileCallout href={href} type={entry.data.type} bare />)}
+					</div>
+				</section>
+			)}
+
 			<Content />
 		</article>
 	</main>

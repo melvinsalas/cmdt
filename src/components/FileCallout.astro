@@ -1,7 +1,7 @@
 ---
 import { FileSize } from '../utils/file-size';
-import { getTypeVariant } from '../utils/type-colors';
 import {
+	ArrowUpRight01Icon,
 	Doc01Icon,
 	FileQuestionMarkIcon,
 	Pdf01Icon,
@@ -12,21 +12,22 @@ import HugeIcon from './HugeIcon.astro';
 
 type Props = {
 	href: string;
+	/** Kept for compatibility with existing content. */
 	type?: string;
+	/** Render as a row inside a parent panel instead of a standalone panel. */
+	bare?: boolean;
 };
 
-const { href, type }: Props = Astro.props;
+const { href, bare = false }: Props = Astro.props;
 
 const fileName = (() => {
-	const last = href.split("/").filter(Boolean).pop();
-	if (!last) return "Archivo";
+	const last = href.split('/').filter(Boolean).pop();
+	if (!last) return 'Archivo';
 	return decodeURIComponent(last);
 })();
 
 const sizeText = FileSize.getFromPublicHref(href);
-const { callout, calloutIcon } = getTypeVariant(type);
-
-const extension = fileName.split('.').pop()?.toLowerCase();
+const extension = fileName.split('.').pop()?.toLowerCase() ?? '';
 const Icon = (() => {
 	if (extension === 'doc' || extension === 'docx') return Doc01Icon;
 	if (extension === 'pdf') return Pdf01Icon;
@@ -36,18 +37,32 @@ const Icon = (() => {
 })();
 ---
 
-<aside
-	class:list={[
-		"my-3 flex items-center gap-3 border-l-4 p-4 text-slate-900",
-		callout,
-	]}
-	role="note"
->
-	<HugeIcon icon={Icon} aria-hidden="true" class:list={['h-5 w-5 shrink-0', calloutIcon]} />
-	<span class="min-w-0">
-		<a href={href} target="_blank" rel="noopener noreferrer" class="file-callout-link block text-lg">
+<div class:list={['flex items-center gap-3 px-4 py-3', !bare && 'panel my-2']}>
+	<span class="grid size-9 shrink-0 place-items-center rounded-md border border-line bg-canvas text-ink">
+		<HugeIcon icon={Icon} aria-hidden="true" class="size-[1.125rem]" />
+	</span>
+	<span class="min-w-0 flex-1">
+		<a
+			href={href}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="block font-mono text-[0.8125rem] leading-snug font-normal [overflow-wrap:anywhere] text-ink no-underline hover:text-action hover:underline"
+		>
 			{fileName}
 		</a>
-		<span class="block whitespace-nowrap font-mono text-sm text-slate-600">{sizeText}</span>
+		<span class="mt-0.5 block text-xs text-ink-muted tabular-nums">
+			{extension.toUpperCase()}{sizeText && ` · ${sizeText}`}
+		</span>
 	</span>
-</aside>
+	<a
+		href={href}
+		target="_blank"
+		rel="noopener noreferrer"
+		class="btn btn-secondary shrink-0"
+		aria-label={`Abrir ${fileName}`}
+		tabindex="-1"
+	>
+		<span class="hidden sm:inline">Abrir</span>
+		<HugeIcon icon={ArrowUpRight01Icon} aria-hidden="true" class="size-4" />
+	</a>
+</div>

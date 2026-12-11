@@ -1,15 +1,16 @@
 ---
 import type { IconSvgObject } from '@hugeicons/core-free-icons/types';
-import { ArrowUpRight01Icon, ClockFadingIcon, MinusSignIcon } from '@hugeicons/core-free-icons';
+import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
 import HugeIcon from './HugeIcon.astro';
+import StatusBadge from './StatusBadge.astro';
 import type { ResourceStatus } from '../utils/collection-detail';
 
 interface Props {
 	name: string;
 	status: ResourceStatus;
 	icon: IconSvgObject;
-	/** Tailwind classes for the icon tile when the resource is available. */
-	tone: string;
+	/** Kept for compatibility; the row uses one neutral tile for every resource. */
+	tone?: string;
 	href?: string;
 	/** Shown on the secondary line when available, followed by fileSize. */
 	fileName?: string;
@@ -17,65 +18,42 @@ interface Props {
 	actionLabel?: string;
 }
 
-const {
-	name,
-	status,
-	icon,
-	tone,
-	href,
-	fileName,
-	fileSize,
-	actionLabel = 'Abrir',
-}: Props = Astro.props;
+const { name, status, icon, href, fileName, fileSize, actionLabel = 'Abrir' }: Props = Astro.props;
 
 const isLink = status === 'available' && href;
-const Tag = isLink ? 'a' : 'div';
-
-const tileIcon = status === 'available' ? icon : status === 'pending' ? ClockFadingIcon : MinusSignIcon;
-const tileTone =
-	status === 'available' ? tone : status === 'pending' ? 'bg-slate-100 text-slate-500' : 'bg-slate-100 text-slate-400';
 const statusText =
-	status === 'pending'
-		? 'Próximamente disponible'
-		: status === 'unavailable'
-			? 'No disponible para esta sesión'
-			: undefined;
+	status === 'pending' ? 'Próximamente disponible' : status === 'unavailable' ? 'No disponible para esta sesión' : undefined;
 ---
 
-<Tag
-	href={isLink ? href : undefined}
-	target={isLink ? '_blank' : undefined}
-	rel={isLink ? 'noopener noreferrer' : undefined}
-	class:list={[
-		'group flex items-center gap-4 px-4 py-4 sm:px-5',
-		isLink &&
-			'transition-colors hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500',
-	]}
->
-	<span class:list={['grid size-11 shrink-0 place-items-center rounded-lg', tileTone]}>
-		<HugeIcon icon={tileIcon} aria-hidden="true" class="size-5" />
+<div class="flex items-center gap-3 px-4 py-3.5">
+	<span
+		class:list={[
+			'grid size-9 shrink-0 place-items-center rounded-md border border-line',
+			status === 'available' ? 'bg-canvas text-ink' : 'bg-panel-muted text-ink-subtle',
+		]}
+	>
+		<HugeIcon icon={icon} aria-hidden="true" class="size-[1.125rem]" />
 	</span>
 	<span class="min-w-0 flex-1">
-		<span class:list={['block font-semibold leading-snug', status === 'unavailable' ? 'text-slate-600' : 'text-slate-900']}>
-			{name}
+		<span class="flex flex-wrap items-center gap-2">
+			<span class="font-semibold text-ink">{name}</span>
+			<StatusBadge status={status} />
 		</span>
 		{statusText ? (
-			<span class="mt-0.5 block text-sm text-slate-600">{statusText}</span>
-		) : fileName && (
-			<span class="mt-1 flex min-w-0 items-baseline gap-1.5 text-sm text-slate-600">
-				<span class="truncate font-mono text-xs" title={fileName}>{fileName}</span>
-				{fileSize && <span class="shrink-0 tabular-nums">· {fileSize}</span>}
-			</span>
+			<span class="mt-0.5 block text-sm text-ink-muted">{statusText}</span>
+		) : (
+			fileName && (
+				<span class="mt-0.5 block text-xs text-ink-muted">
+					<span class="font-mono [overflow-wrap:anywhere]">{fileName}</span>
+					{fileSize && <span class="whitespace-nowrap tabular-nums"> · {fileSize}</span>}
+				</span>
+			)
 		)}
 	</span>
 	{isLink && (
-		<span class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-slate-700 group-hover:text-slate-950">
+		<a href={href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary shrink-0" aria-label={`${actionLabel} ${name}`}>
 			<span class="hidden sm:inline">{actionLabel}</span>
-			<HugeIcon
-				icon={ArrowUpRight01Icon}
-				aria-hidden="true"
-				class="size-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-			/>
-		</span>
+			<HugeIcon icon={ArrowUpRight01Icon} aria-hidden="true" class="size-4" />
+		</a>
 	)}
-</Tag>
+</div>

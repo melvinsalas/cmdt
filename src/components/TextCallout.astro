@@ -1,38 +1,38 @@
 ---
-type Variant = "warning" | "info" | "success";
+import { Alert02Icon, CheckmarkCircle02Icon, InformationCircleIcon } from '@hugeicons/core-free-icons';
+import HugeIcon from './HugeIcon.astro';
+
+type Variant = 'warning' | 'info' | 'success';
 
 type Props = {
-    variant?: Variant;
-    title: string;
+	variant?: Variant;
+	title: string;
 };
 
-const { variant = "warning", title }: Props = Astro.props;
+const { variant = 'warning', title }: Props = Astro.props;
 
-const variantStyles: Record<Variant, { box: string }> = {
-    warning: {
-        box: "border-orange-500 bg-orange-50 text-orange-900",
-    },
-    info: {
-        box: "border-sky-500 bg-sky-50 text-sky-900",
-    },
-    success: {
-        box: "border-emerald-500 bg-emerald-50 text-emerald-900",
-    },
-};
+const variantStyles = {
+	warning: { box: 'border-[#f1d39a] bg-pending-soft', icon: Alert02Icon, tone: 'text-pending' },
+	info: { box: 'border-[#c4d8f5] bg-action-soft', icon: InformationCircleIcon, tone: 'text-action' },
+	success: { box: 'border-[#b9dfc6] bg-ok-soft', icon: CheckmarkCircle02Icon, tone: 'text-ok' },
+} as const;
 
 const styles = variantStyles[variant];
 ---
 
-<aside class:list={["my-3 border-l-4 p-4", styles.box]} role="alert">
-	<strong class="mb-1 block font-semibold">{title}</strong>
-	<div class="text-callout__content">
-		<slot />
+<aside class:list={['my-4 flex max-w-[72ch] gap-3 rounded-lg border px-4 py-3', styles.box]} role="note">
+	<HugeIcon icon={styles.icon} aria-hidden="true" class:list={['mt-1 size-[1.125rem] shrink-0', styles.tone]} />
+	<div class="min-w-0 text-sm leading-relaxed text-ink">
+		<strong class="block font-semibold">{title}</strong>
+		<div class="text-callout__content">
+			<slot />
+		</div>
 	</div>
 </aside>
 
 <style>
 	.text-callout__content :global(:first-child) {
-		margin-top: 0;
+		margin-top: 0.125rem;
 	}
 
 	.text-callout__content :global(:last-child) {

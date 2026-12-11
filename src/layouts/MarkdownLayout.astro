@@ -1,24 +1,15 @@
 ---
-import Layout from "./Layout.astro";
-import PageHeader from "../components/PageHeader.astro";
+import Layout from './Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
 
 const { frontmatter } = Astro.props;
 ---
 
-<Layout
-  title={frontmatter?.title ?? "Post"}
-  description={frontmatter?.description}
->
-  <main class="mx-auto max-w-[768px] px-4 py-8">
-    <article class="markdown-content">
-      <PageHeader
-        title={frontmatter?.title}
-        description={frontmatter?.description}
-        date={frontmatter?.date}
-        emoji={frontmatter?.emoji}
-      />
-
-      <slot />
-    </article>
-  </main>
+<Layout title={frontmatter?.title ?? 'Post'} description={frontmatter?.description}>
+	<main class="px-4 py-6 sm:px-8 sm:py-8">
+		<article class="markdown-content mx-auto max-w-[1040px]">
+			<PageHeader title={frontmatter?.title} description={frontmatter?.description} date={frontmatter?.date} />
+			<slot />
+		</article>
+	</main>
 </Layout>

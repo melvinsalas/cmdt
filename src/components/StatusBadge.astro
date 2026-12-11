@@ -1,0 +1,22 @@
+---
+import type { ResourceStatus } from '../utils/collection-detail';
+
+interface Props {
+	status: ResourceStatus;
+}
+
+const { status }: Props = Astro.props;
+
+const variants: Record<ResourceStatus, { label: string; tone: string; dot: string }> = {
+	available: { label: 'Publicado', tone: 'bg-ok-soft text-ok', dot: 'bg-ok-mark' },
+	pending: { label: 'Pendiente', tone: 'bg-pending-soft text-pending', dot: 'bg-pending-mark' },
+	unavailable: { label: 'No disponible', tone: 'bg-off-soft text-ink-muted', dot: 'bg-off-mark' },
+};
+
+const variant = variants[status];
+---
+
+<span class:list={['inline-flex h-5 items-center gap-1.5 rounded px-1.5 text-xs leading-none font-medium', variant.tone]}>
+	<span class:list={['size-1.5 rounded-full', variant.dot]} aria-hidden="true"></span>
+	{variant.label}
+</span>

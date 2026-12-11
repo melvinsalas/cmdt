@@ -5,9 +5,14 @@ import HugeIcon from './HugeIcon.astro';
 
 <a
 	href="/buscador"
-	class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400 md:h-auto md:w-auto md:rounded md:border-0 md:px-2 md:py-1"
-	aria-label="Abrir buscador"
+	class="group flex h-9 items-center gap-2 rounded-md border border-line bg-panel-muted px-2.5 text-sm text-ink-subtle no-underline transition-colors hover:border-line-strong hover:bg-panel hover:text-ink-muted sm:w-64"
+	aria-label="Buscador"
+	aria-keyshortcuts="/"
 >
-	<HugeIcon icon={Search01Icon} aria-hidden="true" class="h-5 w-5 md:hidden" />
-	<span class="hidden md:inline">Buscador</span>
+	<HugeIcon icon={Search01Icon} aria-hidden="true" class="size-4 shrink-0" />
+	<span class="hidden flex-1 sm:inline" aria-hidden="true">Buscar en el sitio…</span>
+	<kbd
+		class="hidden h-5 min-w-5 items-center justify-center rounded border border-line bg-panel px-1 font-mono text-xs text-ink-subtle sm:inline-flex"
+		aria-hidden="true">/</kbd
+	>
 </a>

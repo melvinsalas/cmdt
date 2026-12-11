@@ -1,266 +1,401 @@
 @import "tailwindcss";
 
-:root {
-	/* Base propuesta: gris muy claro (plano) */
-	--page-bg: #f7f8fa;
-	--surface-paper: #fafbfc;
-	--surface-paper-soft: #fdfdfe;
-	--surface-paper-strong: #f2f4f7;
+/*
+ * Design tokens. Sober records console: cool gray canvas, white panels,
+ * hairline borders, one action blue, and state colours reserved for meaning
+ * (green published, amber pending, gray unavailable).
+ */
+@theme {
+	--font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--font-mono: "Cascadia Mono", Consolas, ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+	--color-canvas: #f3f4f6;
+	--color-panel: #ffffff;
+	--color-panel-muted: #f8f9fa;
+	--color-line: #dfe2e7;
+	--color-line-strong: #c6cbd3;
+
+	--color-ink: #1b1f24;
+	--color-ink-muted: #4b5360;
+	--color-ink-subtle: #646b77;
+
+	--color-action: #0051c3;
+	--color-action-hover: #003b8f;
+	--color-action-soft: #e9f1fc;
+
+	--color-ok: #1a7f3c;
+	--color-ok-mark: #2f9e55; /* 3.4:1 on white */
+	--color-ok-soft: #e8f5ed;
+	--color-pending: #9a4a05;
+	--color-pending-mark: #c27803; /* 3.5:1 on white */
+	--color-pending-soft: #fdf3e1;
+	--color-off-mark: #8a929d; /* 3.1:1 on white */
+	--color-off-soft: #eef0f3;
+
+	/* Session types: categories, not states, so they stay clear of green/amber/gray and the action blue. */
+	--color-ordinary: #0b5f70;
+	--color-ordinary-mark: #0b5f70; /* 7.3:1 on white; the dark base */
+	--color-ordinary-soft: #e4f3f6;
+	--color-ordinary-line: #b3dce5;
+	--color-extraordinary: #6b2fb3;
+	--color-extraordinary-mark: #a377e6; /* 3.3:1 on white; lighter than ordinary so the pair differs in lightness too */
+	--color-extraordinary-soft: #f2ecfc;
+	--color-extraordinary-line: #d6c5f3;
+
+	--radius-panel: 0.5rem;
+	--shadow-menu: 0 8px 24px -8px rgb(27 31 36 / 0.18), 0 2px 6px -2px rgb(27 31 36 / 0.08);
 }
 
 @layer base {
+	html {
+		background-color: var(--color-canvas);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+		scrollbar-color: var(--color-line-strong) transparent;
+	}
+
+	html,
+	body {
+		margin: 0;
+		min-height: 100%;
+	}
+
+	body {
+		font-size: 0.9375rem;
+		line-height: 1.6;
+	}
+
+	::selection {
+		background: #cfe0fa;
+		color: var(--color-ink);
+	}
+
 	a {
-		color: #334155;
+		color: var(--color-action);
+		text-underline-offset: 0.2em;
+		text-decoration-thickness: 1px;
 	}
 
 	a:hover {
-		color: #0f172a;
+		color: var(--color-action-hover);
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-action);
+		outline-offset: 2px;
+		border-radius: 0.25rem;
+	}
+
+	table {
+		font-variant-numeric: tabular-nums;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			transition-duration: 0.01ms !important;
+			animation-duration: 0.01ms !important;
+		}
 	}
 }
 
-html,
-body {
-	margin: 0;
-	width: 100%;
-	min-height: 100%;
-	background-color: var(--page-bg);
+/* Shared panel: the white bordered surface every work area sits on. */
+@utility panel {
+	background-color: var(--color-panel);
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-panel);
 }
 
-body {
-	background-color: var(--page-bg);
-	color: #0f172a;
+/*
+ * Status strip ticks: one category per session. Published minutes are a solid fill in the
+ * session-type colour; pending minutes are an amber hatch whatever the type; a session with
+ * no minutes is a hollow gray outline. The hatch and the outline keep state off hue alone.
+ */
+.tick-ordinary {
+	background-color: var(--color-ordinary-mark);
 }
 
-.paper-surface {
-	background-color: var(--surface-paper);
+.tick-extraordinary {
+	background-color: var(--color-extraordinary-mark);
 }
 
-.paper-surface-soft {
-	background-color: var(--surface-paper-soft);
+.tick-pending {
+	background: repeating-linear-gradient(135deg, var(--color-pending-mark) 0 3px, #f6dcae 3px 5px);
+	box-shadow: inset 0 0 0 1px var(--color-pending-mark);
 }
 
-.paper-surface-strong {
-	background-color: var(--surface-paper-strong);
+.tick-unavailable {
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1.5px var(--color-off-mark);
 }
 
-.btn-primary {
+/* Native selects, drawn in the panel vocabulary. */
+.select {
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5360' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.5rem center;
+	background-size: 1rem;
+}
+
+/* Buttons */
+@utility btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
+	justify-content: center;
+	gap: 0.375rem;
+	height: 2.25rem;
+	padding: 0 0.875rem;
 	border-radius: 0.375rem;
-	background: #2563eb;
-	padding: 0.5rem 0.75rem;
 	font-size: 0.875rem;
-	font-weight: 500;
-	color: #fff;
-	transition: background-color 150ms ease;
-}
-
-.btn-primary:hover {
-	background: #1d4ed8;
-}
-
-.acta-type {
-	display: inline-block;
-	padding: 0.2rem 0.5rem;
-	border-radius: 999px;
-	font-size: 0.8rem;
 	font-weight: 600;
-	text-transform: capitalize;
-	margin-right: 0.4rem;
-}
-
-.acta-type-ordinaria {
-	background: #dcfce7;
-	color: #166534;
-}
-
-.acta-type-extraordinaria {
-	background: #fef3c7;
-	color: #92400e;
-}
-
-.markdown-content {
-	color: #1f2937;
-	line-height: 1.75;
-}
-
-.markdown-content h1 {
-	margin-top: 0;
-	margin-bottom: 0.75rem;
-	font-size: 2.25rem;
-	line-height: 1.1;
-	font-weight: 700;
-	color: #0f172a;
-}
-
-.markdown-content h2 {
-	margin-top: 2rem;
-	margin-bottom: 0.75rem;
-	font-size: 1.5rem;
-	font-weight: 600;
-	color: #0f172a;
-}
-
-.markdown-content h3 {
-	margin-top: 1.5rem;
-	margin-bottom: 0.5rem;
-	font-size: 1.25rem;
-	font-weight: 600;
-	color: #0f172a;
-}
-
-.markdown-content h4 {
-	margin-top: 1.25rem;
-	margin-bottom: 0.5rem;
-	font-weight: 600;
-	color: #0f172a;
-}
-
-.markdown-content p,
-.markdown-content ul,
-.markdown-content ol,
-.markdown-content blockquote,
-.markdown-content pre,
-.markdown-content table {
-	margin-top: 0;
-	margin-bottom: 1rem;
-}
-
-.markdown-content blockquote {
-	margin: 0.75rem 0;
-	padding: 1rem;
-	border-left: 4px solid var(--color-slate-500);
-	background: var(--color-slate-50);
-	color: var(--color-slate-900);
-	font-style: normal;
-}
-
-.markdown-content blockquote p {
-	margin: 0;
-}
-
-.markdown-content hr {
-	margin: 2rem 0;
-	border: 0;
-	border-top: 1px solid var(--color-slate-200);
-}
-
-.markdown-content ul,
-.markdown-content ol {
-	padding-left: 1.25rem;
-}
-
-.markdown-content ul {
-	list-style: disc;
-}
-
-.markdown-content ol {
-	list-style: decimal;
-}
-
-.markdown-content a:hover {
-	text-decoration: underline;
-}
-
-.markdown-content img {
-	max-width: 100%;
-	height: auto;
-	border-radius: 0.375rem;
-}
-
-.markdown-table-scroll {
-	width: 100%;
-	max-width: 100%;
-	margin-bottom: 1rem;
-	overflow-x: auto;
-	border: 1px solid var(--color-slate-200);
-	border-radius: 0.625rem;
-	background: var(--surface-paper-soft);
-	-webkit-overflow-scrolling: touch;
-}
-
-.markdown-content .markdown-table-scroll table:not([class]) {
-	display: table;
-	width: 100%;
-	min-width: 100%;
-	max-width: none;
-	margin-bottom: 0;
-	border: 0;
-	border-radius: 0;
-	border-spacing: 0;
-	background: var(--surface-paper-soft);
-	font-size: 0.925rem;
-	line-height: 1.5;
-}
-
-.markdown-content table:not([class]) thead {
-	background: var(--color-slate-100);
-}
-
-.markdown-content table:not([class]) th,
-.markdown-content table:not([class]) td {
-	min-width: 10rem;
-	padding: 0.75rem 1rem;
-	border-right: 1px solid var(--color-slate-200);
-	border-bottom: 1px solid var(--color-slate-200);
-	text-align: left;
-	vertical-align: top;
-}
-
-.markdown-content table:not([class]) th {
-	color: var(--color-slate-800);
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.025em;
-	text-transform: uppercase;
-}
-
-.markdown-content table:not([class]) th:last-child,
-.markdown-content table:not([class]) td:last-child {
-	border-right: 0;
-}
-
-.markdown-content table:not([class]) tbody tr:last-child td {
-	border-bottom: 0;
-}
-
-.markdown-content table:not([class]) tbody tr:nth-child(even) {
-	background: var(--color-slate-50);
-}
-
-.markdown-content table:not([class]) tbody tr:hover {
-	background: var(--color-blue-50);
-}
-
-.markdown-content table:not([class]) a {
-	font-weight: 500;
-	color: var(--color-blue-700);
-}
-
-.markdown-content table:not([class]) code {
+	line-height: 1;
 	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
-.markdown-content code {
-	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-	font-size: 0.92em;
-	padding: 0.125rem 0.375rem;
-	border-radius: 0.25rem;
-	background: #f1f5f9;
+@utility btn-primary {
+	background-color: var(--color-action);
+	color: #fff;
+
+	&:hover {
+		background-color: var(--color-action-hover);
+		color: #fff;
+	}
 }
 
-.markdown-content pre {
-	overflow-x: auto;
-	padding: 1rem;
-	border-radius: 0.5rem;
-	background: #0f172a;
-	color: #f8fafc;
+@utility btn-secondary {
+	background-color: var(--color-panel);
+	border: 1px solid var(--color-line-strong);
+	color: var(--color-ink);
+
+	&:hover {
+		background-color: var(--color-panel-muted);
+		border-color: #a9b0ba;
+		color: var(--color-ink);
+	}
 }
 
-.markdown-content pre code {
-	padding: 0;
-	border-radius: 0;
-	background: transparent;
-	color: inherit;
+/* Long-form content. Element rules skip anything with a class, so components inside an article keep their own styling. */
+@layer components {
+	.markdown-content {
+		color: var(--color-ink);
+		line-height: 1.7;
+	}
+
+	.markdown-content > :where(p, ul, ol, blockquote):not([class]) {
+		max-width: 72ch;
+	}
+
+	.markdown-content h1:not([class]) {
+		margin: 0;
+		font-size: 1.75rem;
+		line-height: 1.2;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		color: var(--color-ink);
+		text-wrap: balance;
+	}
+
+	.markdown-content h2:not([class]) {
+		margin-top: 2.5rem;
+		margin-bottom: 0.75rem;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		font-weight: 600;
+		color: var(--color-ink);
+		text-wrap: balance;
+	}
+
+	.markdown-content h3:not([class]) {
+		margin-top: 2rem;
+		margin-bottom: 0.5rem;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		color: var(--color-ink);
+	}
+
+	.markdown-content h4:not([class]) {
+		margin-top: 1.5rem;
+		margin-bottom: 0.5rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--color-ink);
+	}
+
+	.markdown-content p:not([class]),
+	.markdown-content ul:not([class]),
+	.markdown-content ol:not([class]),
+	.markdown-content blockquote:not([class]),
+	.markdown-content pre,
+	.markdown-content table {
+		margin-top: 0;
+		margin-bottom: 1rem;
+	}
+
+	.markdown-content strong {
+		font-weight: 600;
+	}
+
+	.markdown-content blockquote:not([class]) {
+		padding: 0.875rem 1rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-panel);
+		background: var(--color-panel-muted);
+		color: var(--color-ink-muted);
+		font-style: normal;
+	}
+
+	.markdown-content blockquote:not([class]) p {
+		margin: 0;
+	}
+
+	.markdown-content hr:not([class]) {
+		margin: 2rem 0;
+		border: 0;
+		border-top: 1px solid var(--color-line);
+	}
+
+	.markdown-content ul:not([class]),
+	.markdown-content ol:not([class]) {
+		padding-left: 1.25rem;
+	}
+
+	.markdown-content ul:not([class]) {
+		list-style: disc;
+	}
+
+	.markdown-content ol:not([class]) {
+		list-style: decimal;
+	}
+
+	.markdown-content li:not([class]) + li {
+		margin-top: 0.25rem;
+	}
+
+	.markdown-content li:not([class])::marker {
+		color: var(--color-ink-subtle);
+	}
+
+	.markdown-content a:not([class]) {
+		text-decoration: underline;
+		text-decoration-color: rgb(0 81 195 / 0.35);
+	}
+
+	.markdown-content a:not([class]):hover {
+		text-decoration-color: currentColor;
+	}
+
+	.markdown-content img:not([class]) {
+		max-width: 100%;
+		height: auto;
+		border-radius: var(--radius-panel);
+		border: 1px solid var(--color-line);
+	}
+
+	.markdown-table-scroll {
+		width: 100%;
+		max-width: 100%;
+		margin-bottom: 1rem;
+		overflow-x: auto;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-panel);
+		background: var(--color-panel);
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.markdown-content .markdown-table-scroll table:not([class]) {
+		display: table;
+		width: 100%;
+		min-width: 100%;
+		max-width: none;
+		margin-bottom: 0;
+		border: 0;
+		border-spacing: 0;
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.markdown-content table:not([class]) thead {
+		background: var(--color-panel-muted);
+	}
+
+	.markdown-content table:not([class]) th,
+	.markdown-content table:not([class]) td {
+		min-width: 10rem;
+		padding: 0.625rem 1rem;
+		border-bottom: 1px solid var(--color-line);
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.markdown-content table:not([class]) th {
+		color: var(--color-ink-muted);
+		font-size: 0.75rem;
+		font-weight: 600;
+	}
+
+	.markdown-content table:not([class]) tbody tr:last-child td {
+		border-bottom: 0;
+	}
+
+	.markdown-content table:not([class]) tbody tr:hover {
+		background: var(--color-panel-muted);
+	}
+
+	.markdown-content table:not([class]) code {
+		white-space: nowrap;
+	}
+
+	.markdown-content code {
+		font-family: var(--font-mono);
+		font-size: 0.875em;
+		padding: 0.125rem 0.375rem;
+		border-radius: 0.25rem;
+		background: var(--color-off-soft);
+	}
+
+	.markdown-content pre {
+		overflow-x: auto;
+		padding: 1rem;
+		border-radius: var(--radius-panel);
+		background: var(--color-ink);
+		color: #f3f4f6;
+	}
+
+	.markdown-content pre code {
+		padding: 0;
+		border-radius: 0;
+		background: transparent;
+		color: inherit;
+	}
+
+	.markdown-content iframe {
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-panel);
+	}
+}
+
+/* Pagefind search UI, themed from the tokens above. */
+#search {
+	--pf-font: var(--font-sans);
+	--pf-text: var(--color-ink);
+	--pf-text-secondary: var(--color-ink-muted);
+	--pf-text-muted: var(--color-ink-subtle);
+	--pf-background: var(--color-panel);
+	--pf-border: var(--color-line-strong);
+	--pf-border-focus: var(--color-action);
+	--pf-outline-focus: var(--color-action);
+	--pf-hover: var(--color-panel-muted);
+	--pf-mark: #fbe6b5;
+	--pf-border-radius: 6px;
+	--pf-input-height: 40px;
+	--pf-result-title-font-size: 15px;
+	--pf-result-excerpt-font-size: 14px;
+	--pf-summary-font-size: 13px;
+	--pf-shadow-sm: none;
 }

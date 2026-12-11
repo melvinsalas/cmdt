@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T09:32:51+00:00",
+  "title": "Design System: Concejo Municipal del Distrito de Tucurrique",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Console Gray",
+        "canonical": "#f3f4f6",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel-muted": {
+        "role": "neutral",
+        "displayName": "Panel Mist",
+        "canonical": "#f8f9fa",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#414243",
+          "#606162",
+          "#818283",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#dfe2e7",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#404245",
+          "#5f6165",
+          "#808287",
+          "#a3a5a9",
+          "#c7c9cc",
+          "#edeef1"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Firm Hairline",
+        "canonical": "#c6cbd3",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232529",
+          "#3f4247",
+          "#5d6168",
+          "#7e8389",
+          "#a1a5ab",
+          "#c6c9ce",
+          "#eceff2"
+        ]
+      },
+      "line-hover": {
+        "role": "neutral",
+        "displayName": "Pressed Hairline",
+        "canonical": "#a9b0ba",
+        "tonalRamp": [
+          "#090b0e",
+          "#22252a",
+          "#3e4249",
+          "#5c626a",
+          "#7d838c",
+          "#a0a5ad",
+          "#c5c9d0",
+          "#ebeff4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#1b1f24",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232528",
+          "#3f4247",
+          "#5d6267",
+          "#7e8389",
+          "#a1a5aa",
+          "#c6c9ce",
+          "#eceff2"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#4b5360",
+        "tonalRamp": [
+          "#080b10",
+          "#21252c",
+          "#3c424c",
+          "#5a626e",
+          "#7b8390",
+          "#9ea5b1",
+          "#c4c9d3",
+          "#eaeff6"
+        ]
+      },
+      "ink-subtle": {
+        "role": "neutral",
+        "displayName": "Slate Subtle",
+        "canonical": "#646b77",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252b",
+          "#3d424b",
+          "#5b626c",
+          "#7c838e",
+          "#9fa5af",
+          "#c4c9d2",
+          "#ebeff5"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Console Blue",
+        "canonical": "#0051c3",
+        "tonalRamp": [
+          "#00042f",
+          "#001f5d",
+          "#053b8e",
+          "#185ac3",
+          "#3d7eea",
+          "#6ca4ff",
+          "#9ccaff",
+          "#ccf0ff"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#003b8f",
+        "tonalRamp": [
+          "#000828",
+          "#052251",
+          "#183f7e",
+          "#2d5fae",
+          "#4e81d4",
+          "#79a6ed",
+          "#a5cbff",
+          "#d3f0ff"
+        ]
+      },
+      "action-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e9f1fc",
+        "tonalRamp": [
+          "#090b0f",
+          "#22252a",
+          "#3e4249",
+          "#5b626a",
+          "#7c838c",
+          "#a0a6ad",
+          "#c5cad0",
+          "#ebeff4"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Published Green",
+        "canonical": "#1a7f3c",
+        "tonalRamp": [
+          "#001200",
+          "#002f0b",
+          "#025020",
+          "#1a7437",
+          "#439758",
+          "#74b881",
+          "#a3d9ac",
+          "#d2fbd8"
+        ]
+      },
+      "ok-mark": {
+        "role": "tertiary",
+        "displayName": "Published Green Mark",
+        "canonical": "#2f9e55",
+        "tonalRamp": [
+          "#001200",
+          "#003009",
+          "#00521e",
+          "#007635",
+          "#369856",
+          "#6db980",
+          "#9edaab",
+          "#cefcd7"
+        ]
+      },
+      "ok-soft": {
+        "role": "tertiary",
+        "displayName": "Published Green Soft",
+        "canonical": "#e8f5ed",
+        "tonalRamp": [
+          "#080c0a",
+          "#212723",
+          "#3c443f",
+          "#5a645e",
+          "#7b857f",
+          "#9ea8a2",
+          "#c4cbc7",
+          "#eaf0ec"
+        ]
+      },
+      "pending": {
+        "role": "tertiary",
+        "displayName": "Pending Amber",
+        "canonical": "#9a4a05",
+        "tonalRamp": [
+          "#1d0200",
+          "#411600",
+          "#692f00",
+          "#944a13",
+          "#b96c3a",
+          "#d6936b",
+          "#f3bb9a",
+          "#ffe4cb"
+        ]
+      },
+      "pending-mark": {
+        "role": "tertiary",
+        "displayName": "Pending Amber Mark",
+        "canonical": "#c27803",
+        "tonalRamp": [
+          "#190500",
+          "#3d1b00",
+          "#643400",
+          "#8f4f00",
+          "#b47115",
+          "#d0985c",
+          "#ecc093",
+          "#ffe9ca"
+        ]
+      },
+      "pending-soft": {
+        "role": "tertiary",
+        "displayName": "Pending Amber Soft",
+        "canonical": "#fdf3e1",
+        "tonalRamp": [
+          "#0e0b06",
+          "#29241c",
+          "#474136",
+          "#686052",
+          "#8a8172",
+          "#aba497",
+          "#cec8be",
+          "#f2eee6"
+        ]
+      },
+      "off-mark": {
+        "role": "tertiary",
+        "displayName": "Unavailable Gray Mark",
+        "canonical": "#8a929d",
+        "tonalRamp": [
+          "#090b0e",
+          "#22252a",
+          "#3d4249",
+          "#5b626b",
+          "#7c838d",
+          "#a0a6ae",
+          "#c5cad0",
+          "#ebeff3"
+        ]
+      },
+      "off-soft": {
+        "role": "tertiary",
+        "displayName": "Unavailable Gray Soft",
+        "canonical": "#eef0f3",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242526",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#edeef0"
+        ]
+      },
+      "ordinary": {
+        "role": "tertiary",
+        "displayName": "Ordinary Teal",
+        "canonical": "#0b5f70"
+      },
+      "ordinary-mark": {
+        "role": "tertiary",
+        "displayName": "Ordinary Teal Mark",
+        "canonical": "#0b5f70"
+      },
+      "ordinary-soft": {
+        "role": "tertiary",
+        "displayName": "Ordinary Teal Soft",
+        "canonical": "#e4f3f6"
+      },
+      "ordinary-line": {
+        "role": "tertiary",
+        "displayName": "Ordinary Teal Line",
+        "canonical": "#b3dce5"
+      },
+      "extraordinary": {
+        "role": "tertiary",
+        "displayName": "Extraordinary Violet",
+        "canonical": "#6b2fb3"
+      },
+      "extraordinary-mark": {
+        "role": "tertiary",
+        "displayName": "Extraordinary Violet Mark",
+        "canonical": "#a377e6"
+      },
+      "extraordinary-soft": {
+        "role": "tertiary",
+        "displayName": "Extraordinary Violet Soft",
+        "canonical": "#f2ecfc"
+      },
+      "extraordinary-line": {
+        "role": "tertiary",
+        "displayName": "Extraordinary Violet Line",
+        "canonical": "#d6c5f3"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title (PageHeader h1, markdown h1). One per page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Markdown h2 section heads in long-form pages."
+      },
+      "panel-title": {
+        "displayName": "Panel Title",
+        "purpose": "Panel headers and records-table headings; top-bar brand."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; 1.7 line-height and 72ch cap in markdown."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Tables, buttons, nav items, file rows, callouts."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column headers, nav section labels, badges, strip legend. Sentence case, tabular numerals."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "File names, key caps, inline and block code."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu",
+        "value": "0 8px 24px -8px rgb(27 31 36 / 0.18), 0 2px 6px -2px rgb(27 31 36 / 0.08)",
+        "purpose": "Floating layers only (strip tooltip, menus). Never on resting surfaces."
+      }
+    ],
+    "motion": [
+      {
+        "name": "control-color",
+        "value": "120ms ease",
+        "purpose": "Button background, border and colour changes."
+      },
+      {
+        "name": "hover-default",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Nav item, search field and link panel hovers (Tailwind transition-colors)."
+      },
+      {
+        "name": "drawer-in",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Mobile nav drawer: from translateX(-12px), opacity 0.6."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All transitions and animations collapse under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single main action of a view.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Ver todas las actas <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; height:36px; padding:0 14px; border-radius:6px; font-size:14px; font-weight:600; line-height:1; white-space:nowrap; text-decoration:none; cursor:pointer; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; } .ds-btn:focus-visible { outline:2px solid #0051c3; outline-offset:2px; } .ds-btn-primary { background:#0051c3; color:#fff; border:1px solid transparent; } .ds-btn-primary:hover { background:#003b8f; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Workhorse for row, file and panel-footer actions.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Abrir <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; height:36px; padding:0 14px; border-radius:6px; font-size:14px; font-weight:600; line-height:1; white-space:nowrap; text-decoration:none; cursor:pointer; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease; } .ds-btn:focus-visible { outline:2px solid #0051c3; outline-offset:2px; } .ds-btn-secondary { background:#fff; color:#1b1f24; border:1px solid #c6cbd3; } .ds-btn-secondary:hover { background:#f8f9fa; border-color:#a9b0ba; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Top-bar search trigger styled as a field, with the / shortcut.",
+      "html": "<a href=\"#\" class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></svg><span class=\"ds-search-text\">Buscar en el sitio…</span><kbd class=\"ds-kbd\">/</kbd></a>",
+      "css": ".ds-search { display:flex; align-items:center; gap:8px; width:256px; height:36px; padding:0 10px; border:1px solid #dfe2e7; border-radius:6px; background:#f8f9fa; color:#646b77; font-size:14px; text-decoration:none; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; transition: background-color 150ms, border-color 150ms, color 150ms; } .ds-search:hover { background:#fff; border-color:#c6cbd3; color:#4b5360; } .ds-search:focus-visible { outline:2px solid #0051c3; outline-offset:2px; } .ds-search-text { flex:1; } .ds-kbd { display:inline-flex; align-items:center; justify-content:center; height:20px; min-width:20px; padding:0 4px; border:1px solid #dfe2e7; border-radius:4px; background:#fff; font-family:'Cascadia Mono', Consolas, ui-monospace, monospace; font-size:12px; color:#646b77; }"
+    },
+    {
+      "name": "Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native select with its own chevron; year and type filters in a records panel header, always with an inline label.",
+      "html": "<label class=\"ds-select-label\">Año <select class=\"ds-select\"><option>2026</option><option>2025</option></select></label>",
+      "css": ".ds-select-label { display:flex; align-items:center; gap:8px; font-size:14px; color:#4b5360; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; } .ds-select { appearance:none; background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5360' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\"); background-repeat:no-repeat; background-position:right 8px center; background-size:16px; height:32px; padding:0 28px 0 10px; border:1px solid #c6cbd3; border-radius:6px; background-color:#fff; color:#1b1f24; font:inherit; font-size:14px; } .ds-select:hover { border-color:#a9b0ba; } .ds-select:focus-visible { outline:2px solid #0051c3; outline-offset:2px; }"
+    },
+    {
+      "name": "Sidebar Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Grouped sidebar navigation with a blue-wash current item.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-item\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/></svg><span>Inicio</span></a><p class=\"ds-nav-label\">Transparencia</p><a href=\"#\" class=\"ds-nav-item ds-nav-current\" aria-current=\"page\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4\"/></svg><span>Actas municipales</span></a><a href=\"#\" class=\"ds-nav-item\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4\"/></svg><span>Licitaciones</span></a></nav>",
+      "css": ".ds-nav { width:216px; padding:16px 12px; background:#fff; border-right:1px solid #dfe2e7; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size:14px; } .ds-nav-label { margin:20px 0 4px; padding:0 10px; font-size:12px; font-weight:600; color:#646b77; } .ds-nav-item { display:flex; align-items:center; gap:10px; height:32px; padding:0 10px; border-radius:6px; color:#4b5360; text-decoration:none; transition: background-color 150ms, color 150ms; } .ds-nav-item svg { width:16px; height:16px; flex-shrink:0; } .ds-nav-item:hover { background:#f3f4f6; color:#1b1f24; } .ds-nav-item:focus-visible { outline:2px solid #0051c3; outline-offset:2px; } .ds-nav-current, .ds-nav-current:hover { background:#e9f1fc; color:#0051c3; font-weight:600; }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "status-badge-published",
+      "description": "Record status: soft fill, darker same-hue text, mark-colour dot, always labelled.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-badge ds-ok\"><i></i>Publicado</span><span class=\"ds-badge ds-pend\"><i></i>Pendiente</span><span class=\"ds-badge ds-off\"><i></i>No disponible</span><span class=\"ds-badge ds-type\">Ordinaria</span><span class=\"ds-badge ds-type ds-type-marked\">Extraordinaria</span></div>",
+      "css": ".ds-row { display:flex; gap:8px; flex-wrap:wrap; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; } .ds-badge { display:inline-flex; align-items:center; gap:6px; height:20px; padding:0 6px; border-radius:4px; font-size:12px; font-weight:500; line-height:1; } .ds-badge i { width:6px; height:6px; border-radius:50%; } .ds-ok { background:#e8f5ed; color:#1a7f3c; } .ds-ok i { background:#2f9e55; } .ds-pend { background:#fdf3e1; color:#9a4a05; } .ds-pend i { background:#c27803; } .ds-off { background:#eef0f3; color:#4b5360; } .ds-off i { background:#8a929d; } .ds-type { background:#eef0f3; color:#4b5360; border:1px solid #dfe2e7; } .ds-type-marked { background:#fff; color:#1b1f24; border-color:#c6cbd3; }"
+    },
+    {
+      "name": "Status Strip",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature: one non-interactive tick per session of the year, coloured and textured by minutes status (solid, hatched, hollow), with a counted legend.",
+      "html": "<div class=\"ds-strip\"><div class=\"ds-strip-top\"><p class=\"ds-strip-title\">Publicación de actas 2026 <span>· 12 sesiones</span></p><dl class=\"ds-legend\"><div><i class=\"ds-o\"></i><dt>Ordinarias</dt><dd>8</dd></div><div><i class=\"ds-x\"></i><dt>Extraordinarias</dt><dd>3</dd></div><div><i class=\"ds-p\"></i><dt>Pendientes</dt><dd>1</dd></div></dl></div><div class=\"ds-ticks\" aria-hidden=\"true\"><span class=\"ds-o\"></span><span class=\"ds-o\"></span><span class=\"ds-x\"></span><span class=\"ds-o\"></span><span class=\"ds-o\"></span><span class=\"ds-o\"></span><span class=\"ds-x\"></span><span class=\"ds-o\"></span><span class=\"ds-o\"></span><span class=\"ds-x\"></span><span class=\"ds-o\"></span><span class=\"ds-p\"></span></div><div class=\"ds-strip-dates\"><span>8 ene 2026</span><span>3 dic 2026</span></div></div>",
+      "css": ".ds-strip { width:560px; padding:16px; background:#fff; border:1px solid #dfe2e7; border-radius:8px; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric:tabular-nums; } .ds-strip-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 24px; } .ds-strip-title { margin:0; font-size:14px; font-weight:600; color:#1b1f24; } .ds-strip-title span { font-weight:400; color:#646b77; } .ds-legend { margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:4px 16px; font-size:12px; color:#4b5360; } .ds-legend div { display:flex; align-items:center; gap:6px; } .ds-legend dd { margin:0; font-weight:600; color:#1b1f24; } .ds-legend i { width:8px; height:8px; border-radius:2px; } .ds-ticks { margin-top:12px; display:flex; height:32px; gap:3px; } .ds-ticks span { flex:1; min-width:2px; border-radius:2px; } .ds-o { background:#0b5f70; } .ds-x { background:#a377e6; } .ds-p { background:repeating-linear-gradient(135deg, #c27803 0 3px, #f6dcae 3px 5px); box-shadow:inset 0 0 0 1px #c27803; } .ds-legend i { width:10px; height:10px; } .ds-strip-dates { margin-top:6px; display:flex; justify-content:space-between; font-size:12px; color:#646b77; }"
+    },
+    {
+      "name": "Link Rows",
+      "kind": "nav",
+      "refersTo": "link-row",
+      "description": "Quick-link list: link rows inside one divided panel (home Otras Secciones). A single link stands alone as a link panel.",
+      "html": "<div class=\"ds-lr-panel\"><a href=\"#\" class=\"ds-lr\"><span class=\"ds-lr-tile\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6z\"/></svg></span><span class=\"ds-lr-body\"><span class=\"ds-lr-title\">Sobre Nosotros</span></span><span class=\"ds-lr-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></span></a><a href=\"#\" class=\"ds-lr\"><span class=\"ds-lr-tile\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6z\"/></svg></span><span class=\"ds-lr-body\"><span class=\"ds-lr-title\">Información sobre COVID-19</span></span><span class=\"ds-lr-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></span></a><a href=\"#\" class=\"ds-lr\"><span class=\"ds-lr-tile\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6z\"/></svg></span><span class=\"ds-lr-body\"><span class=\"ds-lr-title\">Formas de Contacto</span><span class=\"ds-lr-desc\">Para servirle mejor, puede comunicarse con nosotros consultando nuestro directorio interno.</span></span><span class=\"ds-lr-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></span></a></div>",
+      "css": ".ds-lr-panel { width:560px; background:#fff; border:1px solid #dfe2e7; border-radius:8px; overflow:hidden; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; } .ds-lr { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; color:#1b1f24; text-decoration:none; transition: background-color 150ms, color 150ms; } .ds-lr + .ds-lr { border-top:1px solid #dfe2e7; } .ds-lr:hover { background:#f8f9fa; } .ds-lr:focus-visible { outline:2px solid #0051c3; outline-offset:-2px; } .ds-lr-tile { display:grid; place-items:center; width:32px; height:32px; flex-shrink:0; border:1px solid #dfe2e7; border-radius:6px; background:#f3f4f6; color:#4b5360; } .ds-lr-body { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; } .ds-lr-title { font-size:14px; line-height:24px; font-weight:600; } .ds-lr-desc { font-size:14px; line-height:1.625; color:#4b5360; } .ds-lr-arrow { margin-top:4px; color:#646b77; transition: transform 150ms, color 150ms; } .ds-lr:hover .ds-lr-title, .ds-lr:hover .ds-lr-tile, .ds-lr:hover .ds-lr-arrow { color:#0051c3; } .ds-lr:hover .ds-lr-arrow { transform:translateX(2px); }"
+    },
+    {
+      "name": "Resource Row Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White bordered panel with a header and file rows: icon tile, name, status badge, meta, Abrir.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-h\">Documentos</h2><div class=\"ds-res\"><span class=\"ds-tile\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4\"/></svg></span><span class=\"ds-res-body\"><span class=\"ds-res-name\">Acta <span class=\"ds-pill\">Publicado</span></span><span class=\"ds-res-meta\"><span class=\"ds-mono\">acta-ordinaria-12-2026.pdf</span> · 412 KB</span></span><a href=\"#\" class=\"ds-open\">Abrir <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17L17 7M8 7h9v9\"/></svg></a></div></section>",
+      "css": ".ds-panel { width:560px; background:#fff; border:1px solid #dfe2e7; border-radius:8px; overflow:hidden; font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; color:#1b1f24; } .ds-panel-h { margin:0; padding:12px 16px; border-bottom:1px solid #dfe2e7; font-size:15px; font-weight:600; } .ds-res { display:flex; align-items:center; gap:12px; padding:14px 16px; } .ds-tile { display:grid; place-items:center; width:36px; height:36px; flex-shrink:0; border:1px solid #dfe2e7; border-radius:6px; background:#f3f4f6; } .ds-res-body { flex:1; min-width:0; } .ds-res-name { display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px; } .ds-pill { display:inline-flex; align-items:center; height:20px; padding:0 6px; border-radius:4px; background:#e8f5ed; color:#1a7f3c; font-size:12px; font-weight:500; } .ds-res-meta { display:block; margin-top:2px; font-size:12px; color:#4b5360; font-variant-numeric:tabular-nums; } .ds-open { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px; border:1px solid #c6cbd3; border-radius:6px; background:#fff; color:#1b1f24; font-size:14px; font-weight:600; text-decoration:none; transition: background-color 120ms, border-color 120ms; } .ds-open:hover { background:#f8f9fa; border-color:#a9b0ba; } .ds-open:focus-visible { outline:2px solid #0051c3; outline-offset:2px; } .ds-mono { font-family:'Cascadia Mono', Consolas, ui-monospace, monospace; overflow-wrap:anywhere; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Records Console",
+    "overview": "The site is an operations console for public records, built in the sober language of the Cloudflare dashboard, which the owner pinned. Every screen opens on what exists, what is published and what is still pending, and gets the reader to the source file. It is a work surface, not a portal: a cool gray canvas, white bordered panels, dark slate text, one action blue, and three state colours that only ever mean something.\n\nDensity is dashboard-grade. Body text is 15px, tables and controls are 14px, and labels are 12px. Hierarchy comes from weight (600 against 400) and from the ink ramp (ink, ink-muted, ink-subtle), not from size jumps or colour. The shell is fixed: a 56px white top bar with the escudo and search, a 240px white sidebar with grouped navigation from 1024px up, and a canvas work area whose content column is capped at 1040px.\n\nThe signature is the **status strip**. It sits in a records panel's header and shows one tick per session of the year, coloured by minutes status and textured by it (solid, hatched, hollow), with a legend of counts. Status is always explicit: a colour never stands alone without a second cue, a label, a count or an accessible name.",
+    "keyCharacteristics": [
+      "Cool gray canvas, white panels, 1px hairline borders, 8px panel corners.",
+      "Flat. The only shadow is on floating layers (tooltip).",
+      "One action blue for links, primary buttons and the current nav item.",
+      "State colours reserved for record status: green published, amber pending, gray unavailable.",
+      "System UI type, weight-driven hierarchy, tabular numerals everywhere dates and counts appear, mono for file names, keys and code.",
+      "Status marks carry shape as well as hue: solid for published, diagonal hatch for pending, hollow outline for unavailable.",
+      "Hugeicons line icons at 16 to 18px, always next to a text label or with an accessible name."
+    ],
+    "rules": [
+      {
+        "name": "The Status Is Meaning Rule",
+        "body": "Green, amber and gray state colours appear only to report a record's status. They never decorate, never mark a category and never highlight a section. Session type (ordinary, extraordinary) has its own teal and violet pair, and other record types use neutral badges.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mark Versus Text Rule",
+        "body": "A `-mark` colour is a graphic colour, never a text colour. Every mark holds at least 3:1 against white (ok-mark 3.4, pending-mark 3.5, off-mark 3.1), so it carries ticks, swatches, dots and outlines on its own. Pending and unavailable marks also carry a second cue besides hue (the diagonal hatch and the hollow outline), and every mark sits beside a label, a count or an accessible name. Text and standalone status icons use the darker `ok` and `pending` tones, or `ink-muted`.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Console Blue is the only chromatic non-state colour. It marks what can be acted on, and the current location.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every date, count, file size and year is set in tabular numerals so columns and legends align.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight Not Size Rule",
+        "body": "Hierarchy within a panel comes from 600 against 400 and from the ink ramp. Do not add new size steps between 0.75rem and 1.25rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Not Shadow Rule",
+        "body": "A surface is separated by a 1px line and a tonal step, never by a drop shadow. If a panel needs more presence, use line-strong, not elevation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every work area on a white panel with a 1px Hairline border and an 8px corner over the Console Gray canvas.",
+      "**Do** report record status with text, a count or an accessible name next to any state colour, as status badges, labelled status icons and the strip legend already do.",
+      "**Do** give pending and unavailable marks their shape cue (diagonal hatch, hollow outline) wherever they appear as ticks or swatches, so status never rests on hue alone.",
+      "**Do** group two or more section links as link rows inside one divided panel.",
+      "**Do** set dates, counts, file sizes and years in tabular numerals.",
+      "**Do** use the secondary button for row and footer actions, and save the primary blue button for the single main action of a view.",
+      "**Do** keep labels in sentence case at 12px semibold.",
+      "**Do** keep the 2px Console Blue focus outline on every interactive element."
+    ],
+    "donts": [
+      "**Don't** use green, amber or gray state colours for decoration, categories or emphasis. Session type stays neutral.",
+      "**Don't** add drop shadows to panels, buttons, the top bar or the sidebar. The menu shadow is only for floating layers.",
+      "**Don't** set text or a standalone status icon in a `-mark` colour. Mark colours are fills that sit beside a label.",
+      "**Don't** introduce a second accent hue, gradients, or a hero banner with emoji tiles. The owner rejected the municipal-portal look this system replaced.",
+      "**Don't** render emoji as icons. Content that still passes `emoji` gets a Hugeicons line icon or nothing.",
+      "**Don't** use uppercase tracked labels or eyebrow text above headings."
+    ]
+  }
+}

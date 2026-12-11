@@ -18,7 +18,7 @@ const wazeURL = `https://waze.com/ul?q=${encodedDestination}&navigate=yes&utm_so
 <div class="flex flex-wrap gap-2">
 	{service !== 'waze' && (
 		<a
-			class="direction-button inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-slate-100 hover:text-slate-950"
+			class="btn btn-secondary"
 			href={googleMapsURL}
 			target="_blank"
 			rel="noopener noreferrer"
@@ -29,7 +29,7 @@ const wazeURL = `https://waze.com/ul?q=${encodedDestination}&navigate=yes&utm_so
 	)}
 	{service !== 'google-maps' && (
 		<a
-			class="direction-button inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 transition hover:bg-slate-100 hover:text-slate-950"
+			class="btn btn-secondary"
 			href={wazeURL}
 			target="_blank"
 			rel="noopener noreferrer"
@@ -40,10 +40,3 @@ const wazeURL = `https://waze.com/ul?q=${encodedDestination}&navigate=yes&utm_so
 	)}
 </div>
 
-<style>
-	a.direction-button,
-	a.direction-button:hover {
-		color: var(--color-slate-800);
-		text-decoration: none;
-	}
-</style>

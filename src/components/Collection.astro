@@ -10,6 +10,8 @@ type Props = {
 	enableYearFilter?: boolean;
 	heading?: string;
 	showStatus?: boolean;
+	footerHref?: string;
+	footerText?: string;
 };
 
 const {
@@ -20,6 +22,8 @@ const {
 	enableYearFilter = true,
 	heading,
 	showStatus = false,
+	footerHref,
+	footerText,
 }: Props = Astro.props;
 
 const normalizeBaseUri = (value: string): string => {
@@ -38,7 +42,15 @@ const data = records.map(({ slug, ...record }) => ({
 }));
 
 const safeLimit = Number.isInteger(limit) && (limit as number) > 0 ? (limit as number) : undefined;
-const visibleData = safeLimit ? data.slice(0, safeLimit) : data;
 ---
 
-<DataTable data={visibleData} emptyMessage={emptyMessage} showYearFilter={enableYearFilter} heading={heading} showStatus={showStatus} />
+<DataTable
+	data={data}
+	limit={safeLimit}
+	emptyMessage={emptyMessage}
+	showYearFilter={enableYearFilter}
+	heading={heading}
+	showStatus={showStatus}
+	footerHref={footerHref}
+	footerText={footerText}
+/>

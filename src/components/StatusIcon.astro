@@ -1,35 +1,49 @@
 ---
-import { ListChecksIcon, ClockFadingIcon, MinusSignIcon, FileIcon, YoutubeIcon } from '@hugeicons/core-free-icons';
+import { CheckmarkCircle02Icon, Clock01Icon, MinusSignIcon } from '@hugeicons/core-free-icons';
 import HugeIcon from './HugeIcon.astro';
-
 import type { ResourceStatus, SessionResource } from '../utils/collection-detail';
 
 interface Props {
 	kind: SessionResource;
 	status: ResourceStatus;
+	/** Show the resource name next to the mark (used on narrow rows). */
+	labelled?: boolean;
 }
 
-const { kind, status } = Astro.props;
+const { kind, status, labelled = false } = Astro.props;
 
-const resources = {
-	agenda: { icon: ListChecksIcon, name: 'Orden del día' },
-	minutes: { icon: FileIcon, name: 'Acta' },
-	video: { icon: YoutubeIcon, name: 'Video' },
+const resourceNames: Record<SessionResource, string> = {
+	agenda: 'Orden del día',
+	minutes: 'Acta',
+	video: 'Video',
 };
-
+const shortNames: Record<SessionResource, string> = {
+	agenda: 'Orden',
+	minutes: 'Acta',
+	video: 'Video',
+};
 const statusLabels: Record<ResourceStatus, string> = {
 	available: 'disponible',
 	unavailable: 'no disponible',
 	pending: 'pendiente',
 };
+const marks = {
+	available: { icon: CheckmarkCircle02Icon, tone: 'text-ok' },
+	pending: { icon: Clock01Icon, tone: 'text-pending' },
+	unavailable: { icon: MinusSignIcon, tone: 'text-off-mark' },
+} satisfies Record<ResourceStatus, { icon: unknown; tone: string }>;
 
-const resource = resources[kind];
-const icon = status === 'available' ? resource.icon : status === 'pending' ? ClockFadingIcon : MinusSignIcon;
-const label = `${resource.name}: ${statusLabels[status]}`;
-const colorClass =
-	status === 'available' ? 'text-slate-700' : status === 'pending' ? 'text-slate-400' : 'text-slate-300';
+const mark = marks[status];
+const label = `${resourceNames[kind]}: ${statusLabels[status]}`;
 ---
 
-<span role="img" aria-label={label} class={`inline-flex ${colorClass}`}>
-	<HugeIcon icon={icon} aria-hidden="true" class="h-5 w-5" />
-</span>
+{labelled ? (
+	<span class="inline-flex items-center gap-1 text-xs text-ink-muted" role="img" aria-label={label}>
+		<HugeIcon icon={mark.icon} aria-hidden="true" class:list={['size-3.5', mark.tone]} />
+		<span aria-hidden="true">{shortNames[kind]}</span>
+	</span>
+) : (
+	<span role="img" aria-label={label} title={label} class:list={['inline-flex', mark.tone]}>
+		<HugeIcon icon={mark.icon} aria-hidden="true" class="size-[1.125rem]" />
+	</span>
+)}

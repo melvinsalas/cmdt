@@ -1,0 +1,67 @@
+---
+import { ExternalLinkIcon, Home01Icon } from '@hugeicons/core-free-icons';
+import HugeIcon from './HugeIcon.astro';
+import { menus } from '../data/menus';
+import { menuIcons } from '../utils/menu-icons';
+import { isCurrent } from '../utils/nav';
+
+interface Props {
+	id?: string;
+}
+
+const { id = 'nav' }: Props = Astro.props;
+const pathname = Astro.url.pathname;
+const homeCurrent = isCurrent('/', pathname);
+
+const itemClass = (current: boolean) => [
+	'group flex h-8 items-center gap-2.5 rounded-md px-2.5 text-sm no-underline transition-colors',
+	current
+		? 'bg-action-soft font-semibold text-action hover:text-action'
+		: 'text-ink-muted hover:bg-canvas hover:text-ink',
+];
+---
+
+<nav aria-label="Principal" class="text-sm">
+	<ul>
+		<li>
+			<a href="/" class:list={itemClass(homeCurrent)} aria-current={homeCurrent ? 'page' : undefined}>
+				<HugeIcon icon={Home01Icon} aria-hidden="true" class="size-4 shrink-0" />
+				<span>Inicio</span>
+			</a>
+		</li>
+	</ul>
+
+	{menus.map((section) => (
+		<div class="mt-5">
+			<p id={`${id}-${section.id}`} class="mb-1 px-2.5 text-xs font-semibold text-ink-subtle">
+				{section.title}
+			</p>
+			<ul aria-labelledby={`${id}-${section.id}`}>
+				{section.items.map((item) => {
+					const current = isCurrent(item.href, pathname);
+					return (
+						<li>
+							<a
+								href={item.href}
+								class:list={itemClass(current)}
+								aria-current={current ? 'page' : undefined}
+								target={item.external ? '_blank' : undefined}
+								rel={item.external ? 'noopener noreferrer' : undefined}
+							>
+								<HugeIcon icon={menuIcons[item.icon]} aria-hidden="true" class="size-4 shrink-0" />
+								<span class="min-w-0 flex-1 truncate">{item.title}</span>
+								{item.external && (
+									<HugeIcon
+										icon={ExternalLinkIcon}
+										aria-label="(abre en otra pestaña)"
+										class="size-3.5 shrink-0 text-ink-subtle"
+									/>
+								)}
+							</a>
+						</li>
+					);
+				})}
+			</ul>
+		</div>
+	))}
+</nav>
