@@ -1,59 +1,36 @@
 ---
 import type { IconSvgObject } from '@hugeicons/core-free-icons/types';
-import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
+import FileCallout from './FileCallout.astro';
 import HugeIcon from './HugeIcon.astro';
 import StatusBadge from './StatusBadge.astro';
 import type { ResourceStatus } from '../utils/collection-detail';
 
 interface Props {
+	/** What the resource is: "Orden del día", "Acta", "Grabación". */
 	name: string;
 	status: ResourceStatus;
+	/** Shown in place of the file-type icon while the resource is not published. */
 	icon: IconSvgObject;
-	/** Kept for compatibility; the row uses one neutral tile for every resource. */
-	tone?: string;
+	/** Public path of the file, as written in the content entry. */
 	href?: string;
-	/** Shown on the secondary line when available, followed by fileSize. */
-	fileName?: string;
-	fileSize?: string;
-	actionLabel?: string;
 }
 
-const { name, status, icon, href, fileName, fileSize, actionLabel = 'Abrir' }: Props = Astro.props;
+const { name, status, icon, href }: Props = Astro.props;
 
-const isLink = status === 'available' && href;
-const statusText =
-	status === 'pending' ? 'Próximamente disponible' : status === 'unavailable' ? 'No disponible para esta sesión' : undefined;
+const statusText = status === 'pending' ? 'Se publicará próximamente' : 'No se publicó para esta sesión';
 ---
 
-<div class="flex items-center gap-3 px-4 py-3.5">
-	<span
-		class:list={[
-			'grid size-9 shrink-0 place-items-center rounded-md border border-line',
-			status === 'available' ? 'bg-canvas text-ink' : 'bg-panel-muted text-ink-subtle',
-		]}
-	>
-		<HugeIcon icon={icon} aria-hidden="true" class="size-[1.125rem]" />
-	</span>
-	<span class="min-w-0 flex-1">
-		<span class="flex flex-wrap items-center gap-2">
-			<span class="font-semibold text-ink">{name}</span>
-			<StatusBadge status={status} />
+{status === 'available' && href ? (
+	<FileCallout href={href} label={name} bare />
+) : (
+	<div class="flex items-center gap-3 px-4 py-3">
+		<span class="grid size-9 shrink-0 place-items-center rounded-md border border-line bg-panel-muted text-ink-subtle">
+			<HugeIcon icon={icon} aria-hidden="true" class="size-[1.125rem]" />
 		</span>
-		{statusText ? (
-			<span class="mt-0.5 block text-sm text-ink-muted">{statusText}</span>
-		) : (
-			fileName && (
-				<span class="mt-0.5 block text-xs text-ink-muted">
-					<span class="font-mono [overflow-wrap:anywhere]">{fileName}</span>
-					{fileSize && <span class="whitespace-nowrap tabular-nums"> · {fileSize}</span>}
-				</span>
-			)
-		)}
-	</span>
-	{isLink && (
-		<a href={href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary shrink-0" aria-label={`${actionLabel} ${name}`}>
-			<span class="hidden sm:inline">{actionLabel}</span>
-			<HugeIcon icon={ArrowUpRight01Icon} aria-hidden="true" class="size-4" />
-		</a>
-	)}
-</div>
+		<span class="min-w-0 flex-1">
+			<span class="block text-sm leading-snug font-medium text-ink">{name}</span>
+			<span class="mt-0.5 block text-xs text-ink-muted">{statusText}</span>
+		</span>
+		<span class="shrink-0"><StatusBadge status={status} /></span>
+	</div>
+)}

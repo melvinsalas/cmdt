@@ -9,6 +9,20 @@
 	--font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 	--font-mono: "Cascadia Mono", Consolas, ui-monospace, "SFMono-Regular", Menlo, monospace;
 
+	/* Layout widths: the reading column, and the whole app shell (sidebar + column + gutters). */
+	--container-content: 65rem;
+	--container-app: 84rem;
+
+	/* File formats, on the document icon tile: the colours people already associate with each app. */
+	--color-file-pdf: #c42b1c;
+	--color-file-pdf-soft: #fdecea;
+	--color-file-word: #185abd;
+	--color-file-word-soft: #e8effa;
+	--color-file-excel: #107c41;
+	--color-file-excel-soft: #e6f4ec;
+	--color-file-ppt: #c43e1c;
+	--color-file-ppt-soft: #fcede6;
+
 	--color-canvas: #f3f4f6;
 	--color-panel: #ffffff;
 	--color-panel-muted: #f8f9fa;
@@ -218,10 +232,6 @@
 	.markdown-content {
 		color: var(--color-ink);
 		line-height: 1.7;
-	}
-
-	.markdown-content > :where(p, ul, ol, blockquote):not([class]) {
-		max-width: 72ch;
 	}
 
 	.markdown-content h1:not([class]) {

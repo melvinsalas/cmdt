@@ -55,8 +55,8 @@ const socialImageURL = Astro.site ? new URL(socialImage.src, Astro.site) : new U
 			Saltar al contenido
 		</a>
 		<Navbar brand={SITE_BRAND} />
-		<div class="flex">
-			<div class="hidden w-60 shrink-0 border-r border-line bg-panel lg:block">
+		<div class="mx-auto flex w-full max-w-app">
+			<div class="hidden w-60 shrink-0 border-r border-line bg-panel lg:block min-[84rem]:border-l">
 				<aside
 					class="sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto px-3 py-4"
 					data-pagefind-ignore="all"

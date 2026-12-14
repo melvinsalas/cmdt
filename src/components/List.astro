@@ -26,9 +26,23 @@ const entries = (await getCollection('archive', ({ data }) => !types || types.in
 			return (
 				<section class="panel overflow-hidden">
 					<div class="border-b border-line px-4 py-3">
-						<h2 class="m-0 text-[0.9375rem] font-semibold text-ink">{entry.data.title}</h2>
+						<h2 class="m-0 text-[0.9375rem] leading-snug font-semibold text-ink">{entry.data.title}</h2>
 						<p class="m-0 mt-0.5 text-xs text-ink-subtle tabular-nums">{formatDateEs(entry.data.date)}</p>
-						{entry.data.description && <p class="m-0 mt-1.5 max-w-[72ch] text-sm text-ink-muted">{entry.data.description}</p>}
+						{entry.data.description && (
+							<div data-clamp class="mt-1.5">
+								{/* On phones long descriptions are cut to three lines, with a toggle to read the rest. */}
+								<p data-clamp-text class="m-0 line-clamp-3 text-sm text-ink-muted sm:line-clamp-none">{entry.data.description}</p>
+								<button
+									type="button"
+									data-clamp-toggle
+									hidden
+									aria-expanded="false"
+									class="mt-1 cursor-pointer border-0 bg-transparent p-0 text-sm font-medium text-action hover:underline sm:hidden"
+								>
+									Ver más
+								</button>
+							</div>
+						)}
 					</div>
 					{files.length > 0 && (
 						<div class="divide-y divide-line">
@@ -40,3 +54,28 @@ const entries = (await getCollection('archive', ({ data }) => !types || types.in
 		})}
 	</div>
 )}
+
+<script>
+	// Show "Ver más" only where the three-line cut actually hides text.
+	const clamps = [...document.querySelectorAll<HTMLElement>('[data-clamp]')];
+	const refresh = () => {
+		clamps.forEach((clamp) => {
+			const text = clamp.querySelector<HTMLElement>('[data-clamp-text]');
+			const toggle = clamp.querySelector<HTMLButtonElement>('[data-clamp-toggle]');
+			if (!text || !toggle || toggle.getAttribute('aria-expanded') === 'true') return;
+			toggle.hidden = text.scrollHeight <= text.clientHeight + 1;
+		});
+	};
+	clamps.forEach((clamp) => {
+		const text = clamp.querySelector<HTMLElement>('[data-clamp-text]');
+		const toggle = clamp.querySelector<HTMLButtonElement>('[data-clamp-toggle]');
+		toggle?.addEventListener('click', () => {
+			const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', String(expanded));
+			text?.classList.toggle('line-clamp-3', !expanded);
+			toggle.textContent = expanded ? 'Ver menos' : 'Ver más';
+		});
+	});
+	refresh();
+	window.addEventListener('resize', refresh, { passive: true });
+</script>

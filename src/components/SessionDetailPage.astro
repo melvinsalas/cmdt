@@ -1,12 +1,11 @@
 ---
-import { ArrowUpRight01Icon, ListChecksIcon, FileIcon, Doc02Icon, YoutubeIcon } from '@hugeicons/core-free-icons';
+import { ArrowUpRight01Icon, ListChecksIcon, FileIcon, YoutubeIcon } from '@hugeicons/core-free-icons';
 import Layout from '../layouts/Layout.astro';
 import HugeIcon from './HugeIcon.astro';
 import PageHeader from './PageHeader.astro';
 import SessionResourceRow from './SessionResourceRow.astro';
 import TypeBadge from './TypeBadge.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
-import { FileSize } from '../utils/file-size';
 import { getResourceStatus, type SessionEntry } from '../utils/collection-detail';
 import { trailForRecord } from '../utils/nav';
 
@@ -17,20 +16,8 @@ interface Props {
 const { entry }: Props = Astro.props;
 const { title, date, type, agenda, minutes, video } = entry.data;
 
-const describeFile = (href?: string) => {
-	if (!href || href === 'pending') return {};
-	const fileName = href.split('/').pop() ?? href;
-	const extension = fileName.split('.').pop()?.toLowerCase() ?? '';
-	return {
-		href: encodeURI(href),
-		fileName,
-		fileSize: FileSize.getFromPublicHref(href),
-		isWord: extension === 'doc' || extension === 'docx',
-	};
-};
-
-const agendaFile = describeFile(agenda);
-const minutesFile = describeFile(minutes);
+// "pending" and empty values are statuses, not files.
+const fileHref = (value?: string) => (value && value !== 'pending' ? value : undefined);
 
 const videoStatus = getResourceStatus(video);
 const videoId = videoStatus === 'available' ? video : undefined;
@@ -38,7 +25,7 @@ const videoId = videoStatus === 'available' ? video : undefined;
 
 <Layout title={title}>
 	<main class="px-4 py-6 sm:px-8 sm:py-8">
-		<article class="mx-auto max-w-[1040px] [&>*]:max-w-3xl">
+		<article class="mx-auto max-w-content">
 			<PageHeader title={title} date={date} trail={trailForRecord(type)}>
 				<TypeBadge slot="meta" type={type} />
 			</PageHeader>
@@ -51,18 +38,14 @@ const videoId = videoStatus === 'available' ? video : undefined;
 					<SessionResourceRow
 						name="Orden del día"
 						status={getResourceStatus(agenda)}
-						icon={agendaFile.isWord ? Doc02Icon : ListChecksIcon}
-						href={agendaFile.href}
-						fileName={agendaFile.fileName}
-						fileSize={agendaFile.fileSize}
+						icon={ListChecksIcon}
+						href={fileHref(agenda)}
 					/>
 					<SessionResourceRow
 						name="Acta"
 						status={getResourceStatus(minutes)}
 						icon={FileIcon}
-						href={minutesFile.href}
-						fileName={minutesFile.fileName}
-						fileSize={minutesFile.fileSize}
+						href={fileHref(minutes)}
 					/>
 				</div>
 			</section>
